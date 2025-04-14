@@ -28,6 +28,30 @@ const KEYW_FALSE = 'false';
 const KEYW_NULL = 'null';
 const KEYW_THIS = 'this';
 
+// XML tags
+const XML_CLASS = 'class';
+const XML_CLASS_VAR_DEC = 'classVarDec';
+const XML_SUBROUTINE_DEC = 'subroutineDec';
+const XML_PARAMETER_LIST = 'parameterList';
+const XML_SUBROUTINE_BODY = 'subroutineBody';
+const XML_STATEMENTS = 'statements';
+
+const XML_LET_STATEMENT = 'letStatement';
+const XML_IF_STATEMENT = 'ifStatement';
+const XML_DO_STATEMENT = 'doStatement';
+const XML_RETURN_STATEMENT = 'returnStatement';
+const XML_WHILE_STATEMENT = 'whileStatement'; // not present in example, but part of the language
+
+const XML_EXPRESSION = 'expression';
+const XML_TERM = 'term';
+const XML_EXPRESSION_LIST = 'expressionList';
+
+const XML_KEYWORD = 'keyword';
+const XML_SYMBOL = 'symbol';
+const XML_IDENTIFIER = 'identifier';
+const XML_INTEGER_CONSTANT = 'integerConstant';
+const XML_STRING_CONSTANT = 'stringConstant'; // not present in example, but part of the language
+
 // Export constants for use in other files
 module.exports = {
     TYPE_KEYWORD,
@@ -35,6 +59,7 @@ module.exports = {
     TYPE_IDENTIFIER,
     TYPE_INT_CONST,
     TYPE_STRING_CONST,
+
     KEYW_CLASS,
     KEYW_METHOD,
     KEYW_FUNCTION,
@@ -55,5 +80,28 @@ module.exports = {
     KEYW_TRUE,
     KEYW_FALSE,
     KEYW_NULL,
-    KEYW_THIS
+    KEYW_THIS,
+
+    XML_CLASS,
+    XML_CLASS_VAR_DEC,
+    XML_SUBROUTINE_DEC,
+    XML_PARAMETER_LIST,
+    XML_SUBROUTINE_BODY,
+    XML_STATEMENTS,
+    
+    XML_LET_STATEMENT,
+    XML_IF_STATEMENT,
+    XML_DO_STATEMENT,
+    XML_RETURN_STATEMENT,
+    XML_WHILE_STATEMENT,
+  
+    XML_EXPRESSION,
+    XML_TERM,
+    XML_EXPRESSION_LIST,
+  
+    XML_KEYWORD,
+    XML_SYMBOL,
+    XML_IDENTIFIER,
+    XML_INTEGER_CONSTANT,
+    XML_STRING_CONSTANT,
 };
