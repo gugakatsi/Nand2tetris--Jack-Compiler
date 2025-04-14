@@ -130,43 +130,45 @@ class JackTokenizer {
     }
 
     hasMoreTokens() {
-        return ((this.line + 1) < this.processedData.length);
+        return ((this.line) < this.processedData.length);
     }
 
     advance() {
         if (!this.hasMoreTokens()) return;
+        this.currentToken = this.processedData[this.line];
         this.line = this.line + 1;
-        this.currentToken = this.processedData[line];
     }
 
     tokenType() {
         if (this.keywordType.indexOf(this.currentToken) != -1) {
-            this.currentToken = TYPE_KEYWORD;
+            this.currentTokenType = TYPE_KEYWORD;
             return TYPE_KEYWORD;
         }
 
         if (this.symbolType.indexOf(this.currentToken) != -1) {
-            this.currentToken = TYPE_KEYWORD;
+            this.currentTokenType = TYPE_SYMBOL;
             return TYPE_SYMBOL;
         }
 
         const isIntegerConst = this.isIntConst(this.currentToken);
         if (isIntegerConst) {
-            this.currentToken = TYPE_INT_CONST;
+            this.currentTokenType = TYPE_INT_CONST;
             return TYPE_INT_CONST;
         }
 
         const isStringConst = this.isStrConst(this.currentToken);
         if (isStringConst) {
-            this.currentToken = TYPE_STRING_CONST;
+            this.currentTokenType = TYPE_STRING_CONST;
             return TYPE_STRING_CONST;
         }
 
         const isIdentifier = this.isIdentifier(this.currentToken);
         if (isIdentifier) {
-            this.currentToken = TYPE_IDENTIFIER;
+            this.currentTokenType = TYPE_IDENTIFIER;
             return TYPE_IDENTIFIER;
         }
+
+        throw new Error(`Unknown token type for token: ${this.currentToken}`);
     }
 
     keyword() {
@@ -181,12 +183,6 @@ class JackTokenizer {
     symbol() {
         if (this.currentTokenType != TYPE_SYMBOL) {
             throw Error('Error symbol() called with non symbol type: ' + this.currentTokenType);
-        }
-
-        if (this.currentToken === '>') {
-            return '&gt';
-        } else if (this.currentToken === '<') {
-            return '&lt';
         }
 
         switch (this.currentToken) {
@@ -217,7 +213,7 @@ class JackTokenizer {
         }
         return this.currentToken.slice(1, -1);
     }
-    
+
     isIdentifier(token) {
         return /^[A-Za-z_][A-Za-z0-9_]*$/.test(token);
     }
