@@ -48,11 +48,17 @@ class CompilationEngine {
         this.outputFileName = this.getOutputFileName(inputFileName);
     }
 
+    escapeXML(val) {
+        return val.replace(/&/g, '&amp;')
+                  .replace(/</g, '&lt;')
+                  .replace(/>/g, '&gt;');
+    }
+
     openOutputStream() {
         this.outputStream = fs.createWriteStream(this.outputFileName);
     }
 
-    writeToOutput() {
+    writeToOutput(content) {
         this.outputStream.write(content);
     }
 
@@ -87,18 +93,18 @@ class CompilationEngine {
         writeTerminal(this.currentToken.key, this.currentToken.value);
     }
 
-    isToken(tok, val) {
-        const nextToken = this.peekNextToken();
-        if (!val) return tok === tok;
-        return (tok === nextToken.token & val === nextToken.value);
+    isToken(tok, val = null) {
+        const nextToken = this.tokens[this.tokenIndex];
+        if (!val) return nextToken.token === tok;
+        return nextToken.token === tok && nextToken.value === val;
     }
 
     // Mapped XML TAG probably?
     // And Escape(val)
     writeTerminal(tok, val) {
-        this.writeToOutput(`<${tok}>${val}</${tok}>`);
+        this.writeToOutput(`<${tok}>${this.escapeXML(val)}</${tok}>`);
     }
-
+    
     startNonTerminal(rule) {
         this.writeToOutput(`<${rule}>`);
         this.parsedRules.unshift(rule);
@@ -121,7 +127,7 @@ class CompilationEngine {
     compileClass() {
         this.startNonTerminal('class');
         this.require(TYPE_KEYWORD, KEYW_CLASS);
-        const className = require(TYPE_IDENTIFIER);
+        const className = this.require(TYPE_IDENTIFIER);
         this.require(TYPE_SYMBOL, '{');
         while (this.isClassVarDec()) {
             this.compileClassVarDec();
@@ -418,9 +424,9 @@ class CompilationEngine {
         this.require(TYPE_SYMBOL, ')');
     }
 
-    isKeyWordConstant() {
+    isKeywordConstant() {
         const tok = this.peekNextToken();
-        return tok.token === TYPE_KEYWORD && [KEYW_TRUE, KEYW_FALSE, KEYW_NULL, KEYW_THIS].includes(tok.key); // FIXME
+        return tok.token === TYPE_KEYWORD && [KEYW_TRUE, KEYW_FALSE, KEYW_NULL, KEYW_THIS].includes(tok.value);
     }
 
     isUnaryOp() {
@@ -447,7 +453,7 @@ class CompilationEngine {
         this.endNonTerminal();
     }
 
-    
+
 }
 
 module.exports = CompilationEngine;
