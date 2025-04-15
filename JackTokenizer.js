@@ -190,6 +190,8 @@ class JackTokenizer {
             throw Error('Error symbol() called with non symbol type: ' + this.currentTokenType);
         }
 
+        return this.currentToken;
+        
         switch (this.currentToken) {
             case '<': return '&lt;';
             case '>': return '&gt;';
