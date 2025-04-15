@@ -1,3 +1,36 @@
+const path = require('path');
+const fs = require('fs');
+
+const { 
+    TYPE_KEYWORD,
+    TYPE_SYMBOL,
+    TYPE_IDENTIFIER,
+    TYPE_INT_CONST,
+    TYPE_STRING_CONST,
+
+    KEYW_CLASS,
+    KEYW_METHOD,
+    KEYW_FUNCTION,
+    KEYW_CONSTRUCTOR,
+    KEYW_INT,
+    KEYW_BOOLEAN,
+    KEYW_CHAR,
+    KEYW_VOID,
+    KEYW_VAR,
+    KEYW_STATIC,
+    KEYW_FIELD,
+    KEYW_LET,
+    KEYW_DO,
+    KEYW_IF,
+    KEYW_ELSE,
+    KEYW_WHILE,
+    KEYW_RETURN,
+    KEYW_TRUE,
+    KEYW_FALSE,
+    KEYW_NULL,
+    KEYW_THIS,
+ } = require('./TOKENS_TYPES');
+
 class CompilationEngine {
     inputFileName;
     outputFileName;
@@ -6,6 +39,8 @@ class CompilationEngine {
     tokens = []; // { key, value, line }
     currentToken = null;
     tokenIndex = 0;
+
+    parsedRules = [];
 
     constructor(tokens, inputFileName, outputFileName) {
         this.tokens = tokens;
@@ -42,41 +77,377 @@ class CompilationEngine {
         this.tokenIndex = this.tokenIndex + 1;
     }
 
-    // Compiler routines
-
-    compileClass() {
-        
+    peekNextToken() {
+        if (!this.hasMoreTokens) return; // FIXME
+        return this.tokens[(this.tokenIndex + 1)];
     }
 
-    compileClassVarDec() {}
+    advance() {
+        this.getNextToken();
+        writeTerminal(this.currentToken.key, this.currentToken.value);
+    }
 
-    compileSubroutine() {}
+    isToken(tok, val) {
+        const nextToken = this.peekNextToken();
+        if (!val) return tok === tok;
+        return (tok === nextToken.token & val === nextToken.value);
+    }
 
-    compileParameterList() {}
+    // Mapped XML TAG probably?
+    // And Escape(val)
+    writeTerminal(tok, val) {
+        this.writeToOutput(`<${tok}>${val}</${tok}>`);
+    }
 
-    compileSubroutineBody() {}
+    startNonTerminal(rule) {
+        this.writeToOutput(`<${rule}>`);
+        this.parsedRules.unshift(rule);
+    }
 
-    compileVarDec() {}
+    endNonTerminal() {
+        const rule = this.parsedRules.shift();
+        this.writeToOutput(`</${rule}>`);
+    }
 
-    compileStatements() {}
+    require(tok, val = null) {
+        this.advance();
+        if (tok !== this.currentToken.token || ((tok === TYPE_KEYWORD || tok === TYPE_SYM) && val !== this.currentToken.value)) {
+            throw Error('Required ' + tok + 'Got ' + this.currentToken.token);
+        }
+        return this.currentToken.value;
+    }
 
-    compileLet() {}
+    // Compiler routines
+    compileClass() {
+        this.startNonTerminal('class');
+        this.require(TYPE_KEYWORD, KEYW_CLASS);
+        const className = require(TYPE_IDENTIFIER);
+        this.require(TYPE_SYMBOL, '{');
+        while (this.isClassVarDec()) {
+            this.compileClassVarDec();
+        }
+        while (this.isSubroutine()) {
+            this.compileSubroutine();
+        }
+        this.require(TYPE_SYMBOL, '}');
+        this.endNonTerminal();
+    }
 
-    compileIf() {}
+    isClassVarDec() {
+        return this.isToken(TYPE_KEYWORD, KEYW_STATIC) || this.isToken(TYPE_KEYWORD, KEYW_FIELD);
+    }
 
-    compileWhile() {}
+    compileClassVarDec() {
+        this.startNonTerminal('classVarDec');
+        const tkn = this.advance(); // static | field
+        this.compileDec();
+        this.endNonTerminal();
+    }
 
-    compileDo() {}
+    compileDec() {
+        this.compileType();
+        this.compileVarName();
+        while (this.isToken(TYPE_SYMBOL, ',')) {
+            this.require(TYPE_SYMBOL, ',');
+            this.compileVarName();
+        }
+        this.require(TYPE_SYMBOL, ';');
+    }
 
-    compileReturn() {}
+    // FIXME: probably add isInt, isTr isBool checks isID
+    isType() {
+        const tok = this.peekNextToken();
+        return (tok.token === TYPE_KEYWORD && (tok.value === KEYW_INT || tok.value === KEYW_CHAR || tok.value === KEYW_BOOLEAN)) || tok.token === T_ID;
+    }
 
-    compileExpression() {}
+    compileType() {
+        if (this.isType()) {
+            return this.advance();
+        } else{
+            throw Error('Required TYPE but but no at' + this.tokenIndex);
+        }
+    }
 
-    compileTerm() {}
+    compileVoidOrType() {
+        if (this.isToken(TYPE_KEYWORD, KEYW_VOID)) {
+            return this.advance();
+        } else {
+            this.compileType();
+        }
+    }
 
-    compileExpressionList() {}
+    isVarName() {
+        return this.isToken(TYPE_IDENTIFIER);
+    }
 
+    compileVarName() {
+        this.require(TYPE_IDENTIFIER);
+    }
 
+    isSubroutine() {
+        const tok = this.peekNextToken();
+        return tok === TYPE_KEYWORD && (kwd === KEYW_CONSTRUCTOR || kwd === KEYW_FUNCTION || kwd === KEYW_METHOD);
+    }
+
+    compileSubroutine() {
+        this.startNonTerminal('subroutineDec');
+        const token = this.advance();
+        this.compileVoidOrType();
+        this.compileVarName();
+        this.require(TYPE_SYMBOL, '(');
+        this.compileParameterList();
+        this.require(TYPE_SYMBOL, ')');
+        this.compileSubroutineBody();
+        this.endNonTerminal();
+    }
+
+    compileParameterList() {
+        this.startNonTerminal('parameterList');
+        this.compileParameter();
+        while (this.isToken(TYPE_SYMBOL, ',')) {
+            this.advance();
+            this.compileParameter();
+        }
+        this.endNonTerminal();
+    }
+
+    compileParameter() {
+        if (this.isType()) {
+            this.compileType();
+            this.compileVarName();
+        }
+    }
+
+    compileSubroutineBody() {
+        this.startNonTerminal('subroutineBody');
+        this.require(TYPE_SYMBOL, '{');
+        while (this.isVarDec()) {
+            this.compileVarDec();
+        }
+        this.compileStatements();
+        this.require(TYPE_SYMBOL, '}');
+        this.endNonTerminal();
+    }
+
+    isVarDec() {
+        return this.isToken(TYPE_KEYWORD, KEYW_VAR);
+    }
+
+    compileVarDec() {
+        this.startNonTerminal('varDec');
+        this.require(TYPE_KEYWORD, KEYW_VAR);
+        this.compileDec();
+        this.endNonTerminal();
+    }
+
+    compileStatements() {
+        this.startNonTerminal('statements');
+        while (this.isStatement()) {
+            this.compileStatement();
+        }
+        this.endNonTerminal();
+    }
+
+    isStatement() {
+        return this.isDo() || this.isLet() || this.isIf() || this.isWhile() || this.isReturn();
+    }
+
+    compileStatement() {
+        if (this.isDo()) {
+            this.compileDo();
+        } else if (this.isLet()) {
+            this.compileLet();
+        } else if (this.isIf()) {
+            this.compileIf();
+        } else if (this.isWhile()) {
+            this.compileWhile();
+        } else if (this._isReturn()) {
+            this.compileReturn();
+        }
+    }
+
+    isLet() {
+        return this.isToken(TYPE_KEYWORD, KEYW_LET);
+    }
+
+    compileLet() {
+        this.startNonTerminal('letStatement');
+        this.require(TYPE_KEYWORD, KEYW_LET);
+        this.compileVarName();
+        while (this.isToken(TYPE_SYMBOL, '[')) {
+            this.advance();
+            this.compileExpression();
+            this.require(TYPE_SYMBOL, ']');
+        }
+        this.require(TYPE_SYMBOL, '=');
+        this.compileExpression();
+        this.require(TYPE_SYMBOL, ';');
+        this.endNonTerminal();
+    }
+
+    isIf() {
+        return this.isToken(TYPE_KEYWORD, KEYW_IF);
+    }
+
+    compileIf() {
+        this.startNonTerminal('ifStatement');
+        this.require(TYPE_KEYWORD, KEYW_IF);
+        this.compileCondExpressionStatements();
+        
+        if (this.isToken(TYPE_KEYWORD, KEYW_ELSE)) {
+            this.advance();
+            this.compileStatements();
+        }
+    
+        this.endNonTerminal();
+    }
+
+    isWhile() {
+        return this.isToken(TYPE_KEYWORD, KEYW_WHILE);
+    }
+
+    compileWhile() {
+        this.startNonTerminal('whileStatement');
+        this.require(TYPE_KEYWORD, KEYW_WHILE);
+        this.compileCondExpressionStatements();
+        this.endNonTerminal();
+    }
+
+    isDo() {
+        return this.isToken(TYPE_KEYWORD, KEYW_DO);
+    }
+
+    compileDo() {
+        this.startNonTerminal('doStatement');
+        this.require(TYPE_KEYWORD, KW_DO);
+        this.require(TYPE_IDENTIFIER);
+        this.compileSubroutineCall();
+        this.require(TYPE_SYMBOL, ';');
+        this.endNonTerminal();
+    }
+
+    isReturn() {
+        return this.isToken(TYPE_KEYWORD, KEYW_RETURN);
+    }
+
+    compileReturn() {
+        this.startNonTerminal('returnStatement');
+        this.require(TYPE_KEYWORD, KEYW_RETURN);
+    
+        if (!this.isToken(TYPE_SYMBOL, ';')) {
+            this.compileExpression();
+        }
+    
+        this.require(TYPE_SYMBOL, ';');
+        this.endNonTerminal();
+    }
+
+    compileCondExpressionStatements() {
+        this.require(TYPE_SYMBOL, '(');
+        this.compileExpression();
+        this.require(TYPE_SYMBOL, ')');
+        this.require(TYPE_SYMBOL, '{');
+        this.compileStatements();
+        this.require(TYPE_SYMBOL, '}');
+    }
+
+    compileExpression() {
+        if (!this.isTerm()) {
+            return;
+        }
+    
+        this.startNonTerminal('expression');
+        this.compileTerm();
+    
+        while (this.isOp()) {
+            this.advance();
+            this.compileTerm();
+        }
+    
+        this.endNonTerminal();
+    }
+
+    isTerm() {
+        return this.isToken(TYPE_INT_CONST) ||
+            this.isToken(TYPE_STRING_CONST) ||
+            this.isKeywordConstant() ||
+            this.isVarName() ||
+            this.isToken(TYPE_SYMBOL, '(') ||
+            this.isUnaryOp();
+    }
+
+    compileTerm() {
+        this.startNonTerminal('term');
+
+        if (this.isToken(TYPE_INT_CONST) || this.isToken(TYPE_STRING_CONST) || this.isKeywordConstant()) {
+            this.advance();
+        } else if (this.isToken(TYPE_SYMBOL, '(')) {
+            this.advance();
+            this.compileExpression();
+            this.require(TYPE_SYMBOL, ')');
+        } else if (this.isUnaryOp()) {
+            this.advance();
+            this.compileTerm();
+        } else if (this.isVarName()) {
+            this.advance();
+    
+            if (this.isToken(TYPE_SYMBOL, '[')) {
+                this.compileArraySubscript();
+            } else if (this.isToken(TYPE_SYMBOL, '(') || this.isToken(TYPE_SYMBOL, '.')) {
+                this.compileSubroutineCall();
+            }
+        }
+    
+        this.endNonTerminal();
+    }
+
+    compileArraySubscript() {
+        this.require(TYPE_SYMBOL, '[');
+        this.compileExpression();
+        this.require(TYPE_SYMBOL, ']');
+    }
+
+    compileSubroutineCall() {
+        if (this.isToken(TYPE_SYMBOL, '.')) {
+            this.advance();
+            this.require(TYPE_IDENTIFIER); // the subroutine name after the dot
+        }
+        
+        this.require(TYPE_SYMBOL, '(');
+        this.compileExpressionList();
+        this.require(TYPE_SYMBOL, ')');
+    }
+
+    isKeyWordConstant() {
+        const tok = this.peekNextToken();
+        return tok.token === TYPE_KEYWORD && [KEYW_TRUE, KEYW_FALSE, KEYW_NULL, KEYW_THIS].includes(tok.key); // FIXME
+    }
+
+    isUnaryOp() {
+        return this.isToken(TYPE_SYMBOL, '-') || this.isToken(TYPE_SYMBOL, '~');
+    }
+
+    isOp() {
+        const tok = this.peekNextToken();
+        return tok.token === TYPE_SYMBOL && '+-*/&|<>=.'.includes(tok.value);
+    }
+
+    compileExpressionList() {
+        this.startNonTerminal('expressionList');
+
+        if (this.isTerm()) {
+            this.compileExpression();
+    
+            while (this.isToken(TYPE_SYMBOL, ',')) {
+                this.advance();
+                this.compileExpression();
+            }
+        }
+    
+        this.endNonTerminal();
+    }
+
+    
 }
 
 module.exports = CompilationEngine;
