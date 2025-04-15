@@ -2,8 +2,8 @@
 const TYPE_KEYWORD = 'keyword';
 const TYPE_SYMBOL = 'symbol';
 const TYPE_IDENTIFIER = 'identifier';
-const TYPE_INT_CONST = 'int_const';
-const TYPE_STRING_CONST = 'string_const';    
+const TYPE_INT_CONST = 'integerConstant';
+const TYPE_STRING_CONST = 'stringConstant';    
 
 // Constants for specific keywords
 const KEYW_CLASS = 'class';

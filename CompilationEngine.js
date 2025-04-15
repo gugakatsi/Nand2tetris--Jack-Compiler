@@ -35,6 +35,7 @@ class CompilationEngine {
     inputFileName;
     outputFileName;
     outputStream;
+    debugStr;
 
     tokens = []; // { key, value, line }
     currentToken = null;
@@ -46,12 +47,14 @@ class CompilationEngine {
         this.tokens = tokens;
         this.inputFileName = inputFileName;
         this.outputFileName = this.getOutputFileName(inputFileName);
+        this.openOutputStream();
     }
 
     escapeXML(val) {
-        return val.replace(/&/g, '&amp;')
-                  .replace(/</g, '&lt;')
-                  .replace(/>/g, '&gt;');
+        return String(val)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
     }
 
     openOutputStream() {
@@ -59,6 +62,7 @@ class CompilationEngine {
     }
 
     writeToOutput(content) {
+        this.debugStr += (content + '\n');
         this.outputStream.write(content);
     }
 
@@ -74,27 +78,28 @@ class CompilationEngine {
     }
 
     hasMoreTokens() {
-        return (this.tokenIndex < this.tokens.length);
+        return this.tokens.length > 0;
     }
 
     getNextToken() {
         if (!this.hasMoreTokens()) return;
-        this.currentToken = this.tokens[this.tokenIndex];
+        this.currentToken = this.tokens.shift();
         this.tokenIndex = this.tokenIndex + 1;
     }
 
     peekNextToken() {
-        if (!this.hasMoreTokens) return; // FIXME
-        return this.tokens[(this.tokenIndex + 1)];
+        if (!this.hasMoreTokens()) return;
+        return this.tokens[0];
     }
 
     advance() {
-        this.getNextToken();
-        writeTerminal(this.currentToken.key, this.currentToken.value);
+        this.getNextToken();    
+        this.writeTerminal(this.currentToken.token, this.currentToken.value);
+        return this.currentToken;
     }
 
     isToken(tok, val = null) {
-        const nextToken = this.tokens[this.tokenIndex];
+        const nextToken = this.peekNextToken(); 
         if (!val) return nextToken.token === tok;
         return nextToken.token === tok && nextToken.value === val;
     }
@@ -103,8 +108,8 @@ class CompilationEngine {
     // And Escape(val)
     writeTerminal(tok, val) {
         this.writeToOutput(`<${tok}>${this.escapeXML(val)}</${tok}>`);
-    }
-    
+    } 
+
     startNonTerminal(rule) {
         this.writeToOutput(`<${rule}>`);
         this.parsedRules.unshift(rule);
@@ -116,11 +121,30 @@ class CompilationEngine {
     }
 
     require(tok, val = null) {
-        this.advance();
-        if (tok !== this.currentToken.token || ((tok === TYPE_KEYWORD || tok === TYPE_SYM) && val !== this.currentToken.value)) {
-            throw Error('Required ' + tok + 'Got ' + this.currentToken.token);
+        const token = this.advance();
+    
+        const expectedType = tok;
+        const expectedValue = val;
+        const actualType = token.token;
+        const actualValue = token.value;
+    
+        const isMismatch = (
+            actualType !== expectedType ||
+            ((expectedType === TYPE_KEYWORD || expectedType === TYPE_SYMBOL) && expectedValue !== actualValue)
+        );
+    
+        if (isMismatch) {
+            console.log('STRING SO FAR', this.debugStr);
+
+            console.error(`\n[SYNTAX ERROR] Unexpected token at index ${this.tokenIndex - 1}`);
+            console.error(`→ Expected: <${expectedType}> ${expectedValue ?? '(any)'}`);
+            console.error(`→ Found:    <${actualType}> ${actualValue}`);
+            console.error(`→ Next: <${JSON.stringify(this.tokens.shift())}>`);
+            console.error(`→ Context:  ${JSON.stringify(token)}\n`);
+            throw new Error(`Syntax error: expected <${expectedType}> "${expectedValue}", but got <${actualType}> "${actualValue}"`);
         }
-        return this.currentToken.value;
+        
+        return actualValue;
     }
 
     // Compiler routines
@@ -133,6 +157,7 @@ class CompilationEngine {
             this.compileClassVarDec();
         }
         while (this.isSubroutine()) {
+            console.log('INDEX > ', this.tokenIndex);
             this.compileSubroutine();
         }
         this.require(TYPE_SYMBOL, '}');
@@ -163,9 +188,14 @@ class CompilationEngine {
     // FIXME: probably add isInt, isTr isBool checks isID
     isType() {
         const tok = this.peekNextToken();
-        return (tok.token === TYPE_KEYWORD && (tok.value === KEYW_INT || tok.value === KEYW_CHAR || tok.value === KEYW_BOOLEAN)) || tok.token === T_ID;
+        return (
+            (tok.token === TYPE_KEYWORD && 
+                (tok.value === KEYW_INT || tok.value === KEYW_CHAR || tok.value === KEYW_BOOLEAN)
+            ) || 
+            (tok.token === TYPE_IDENTIFIER)
+        );
     }
-
+    
     compileType() {
         if (this.isType()) {
             return this.advance();
@@ -178,7 +208,7 @@ class CompilationEngine {
         if (this.isToken(TYPE_KEYWORD, KEYW_VOID)) {
             return this.advance();
         } else {
-            this.compileType();
+            return this.compileType();
         }
     }
 
@@ -191,8 +221,9 @@ class CompilationEngine {
     }
 
     isSubroutine() {
-        const tok = this.peekNextToken();
-        return tok === TYPE_KEYWORD && (kwd === KEYW_CONSTRUCTOR || kwd === KEYW_FUNCTION || kwd === KEYW_METHOD);
+        const { token, value } = this.peekNextToken();
+        return token === TYPE_KEYWORD && 
+               (value === KEYW_CONSTRUCTOR || value === KEYW_FUNCTION || value === KEYW_METHOD);
     }
 
     compileSubroutine() {
@@ -232,9 +263,10 @@ class CompilationEngine {
         }
         this.compileStatements();
         this.require(TYPE_SYMBOL, '}');
+        console.log('SUBROUTINE ', this.tokens[this.tokenIndex], 'at ', this.tokenIndex);
         this.endNonTerminal();
     }
-
+    
     isVarDec() {
         return this.isToken(TYPE_KEYWORD, KEYW_VAR);
     }
@@ -267,7 +299,7 @@ class CompilationEngine {
             this.compileIf();
         } else if (this.isWhile()) {
             this.compileWhile();
-        } else if (this._isReturn()) {
+        } else if (this.isReturn()) {
             this.compileReturn();
         }
     }
@@ -280,7 +312,7 @@ class CompilationEngine {
         this.startNonTerminal('letStatement');
         this.require(TYPE_KEYWORD, KEYW_LET);
         this.compileVarName();
-        while (this.isToken(TYPE_SYMBOL, '[')) {
+        if (this.isToken(TYPE_SYMBOL, '[')) {
             this.advance();
             this.compileExpression();
             this.require(TYPE_SYMBOL, ']');
@@ -301,8 +333,10 @@ class CompilationEngine {
         this.compileCondExpressionStatements();
         
         if (this.isToken(TYPE_KEYWORD, KEYW_ELSE)) {
-            this.advance();
+            this.advance(); // consume 'else'
+            this.require(TYPE_SYMBOL, '{');
             this.compileStatements();
+            this.require(TYPE_SYMBOL, '}');
         }
     
         this.endNonTerminal();
@@ -311,7 +345,7 @@ class CompilationEngine {
     isWhile() {
         return this.isToken(TYPE_KEYWORD, KEYW_WHILE);
     }
-
+    
     compileWhile() {
         this.startNonTerminal('whileStatement');
         this.require(TYPE_KEYWORD, KEYW_WHILE);
@@ -325,7 +359,7 @@ class CompilationEngine {
 
     compileDo() {
         this.startNonTerminal('doStatement');
-        this.require(TYPE_KEYWORD, KW_DO);
+        this.require(TYPE_KEYWORD, KEYW_DO);
         this.require(TYPE_IDENTIFIER);
         this.compileSubroutineCall();
         this.require(TYPE_SYMBOL, ';');
@@ -337,6 +371,8 @@ class CompilationEngine {
     }
 
     compileReturn() {
+        console.log("MY SHARE", this.tokenIndex);
+
         this.startNonTerminal('returnStatement');
         this.require(TYPE_KEYWORD, KEYW_RETURN);
     
@@ -441,13 +477,10 @@ class CompilationEngine {
     compileExpressionList() {
         this.startNonTerminal('expressionList');
 
-        if (this.isTerm()) {
+        this.compileExpression();
+        while (this.isToken(TYPE_SYMBOL, ',')) {
+            this.advance();
             this.compileExpression();
-    
-            while (this.isToken(TYPE_SYMBOL, ',')) {
-                this.advance();
-                this.compileExpression();
-            }
         }
     
         this.endNonTerminal();

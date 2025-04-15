@@ -39,6 +39,7 @@ class JackTokenizer {
     rawData = [];
     processedData = [];
     tokens = [];
+    parsedTokens = []; // { key, value, line }
 
     line = 0;
     currentToken = null;
@@ -129,6 +130,10 @@ class JackTokenizer {
         return `${baseName}T.xml`;
     }
 
+    pushToParsedTokens(tok, val) {
+        this.parsedTokens.push({ token: tok, value: val });
+    }
+    
     hasMoreTokens() {
         return ((this.line) < this.processedData.length);
     }

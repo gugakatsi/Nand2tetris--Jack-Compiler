@@ -10,8 +10,12 @@ const {
  } = require('./TOKENS_TYPES');
 
 const JackTokenizer = require("./JackTokenizer");
+const CompilationEngine = require('./CompilationEngine'); 
 
 class JackAnalyzer {
+    tokenizer;
+    compilationEngine;
+
     constructor(inputPath) {
         this.inputPathName = inputPath;
     }
@@ -21,12 +25,14 @@ class JackAnalyzer {
 
         if (stat.isFile() && this.inputPathName.endsWith('.jack')) {
             this.tokenizeFile(this.inputPathName);
+            this.buildASTxml(this.inputPathName);
         } else if (stat.isDirectory()) {
             const files = fs.readdirSync(this.inputPathName);
             for (const file of files) {
                 if (file.endsWith('.jack')) {
                     const fullPath = path.join(this.inputPathName, file);
                     this.tokenizeFile(fullPath);
+                    this.buildASTxml(fullPath);
                 }
             }
         } else {
@@ -35,43 +41,53 @@ class JackAnalyzer {
     }
     
     tokenizeFile(filePath) {
-        const tokenizer = new JackTokenizer(filePath);
-        tokenizer.openOutputStream();
-        tokenizer.writeToOutput('<tokens>\n');
+        this.tokenizer = new JackTokenizer(filePath);
+        this.tokenizer.openOutputStream();
+        this.tokenizer.writeToOutput('<tokens>\n');
 
-        while (tokenizer.hasMoreTokens()) {
-            tokenizer.advance();
-            tokenizer.tokenType();
-            const type = tokenizer.currentTokenType;
+        while (this.tokenizer.hasMoreTokens()) {
+            this.tokenizer.advance();
+            this.tokenizer.tokenType();
+            const type = this.tokenizer.currentTokenType;
             let content = '';
+            let val;
 
             switch (type) {
                 case TYPE_KEYWORD:
-                    content = `<keyword> ${tokenizer.currentToken} </keyword>`;
+                    content = `<keyword> ${this.tokenizer.currentToken} </keyword>`;
+                    val = this.tokenizer.currentToken;
                     break;
                 case TYPE_SYMBOL:
-                    content = `<symbol> ${tokenizer.symbol()} </symbol>`;
+                    content = `<symbol> ${this.tokenizer.symbol()} </symbol>`;
+                    val = this.tokenizer.symbol();
                     break;
                 case TYPE_IDENTIFIER:
-                    content = `<identifier> ${tokenizer.identifier()} </identifier>`;
+                    content = `<identifier> ${this.tokenizer.identifier()} </identifier>`;
+                    val = this.tokenizer.identifier();
                     break;
                 case TYPE_INT_CONST:
-                    content = `<integerConstant> ${tokenizer.intVal()} </integerConstant>`;
+                    content = `<integerConstant> ${this.tokenizer.intVal()} </integerConstant>`;
+                    val = this.tokenizer.intVal();
                     break;
                 case TYPE_STRING_CONST:
-                    content = `<stringConstant> ${tokenizer.stringVal()} </stringConstant>`;
+                    content = `<stringConstant> ${this.tokenizer.stringVal()} </stringConstant>`;
+                    val = this.tokenizer.stringVal();
                     break;
             }
 
-            tokenizer.writeToOutput(`  ${content}\n`);
+            this.tokenizer.pushToParsedTokens(type, val);
+            this.tokenizer.writeToOutput(`  ${content}\n`);
         }
 
-        tokenizer.writeToOutput('</tokens>\n');
-        tokenizer.closeOutput();
+        console.log(this.tokenizer.parsedTokens);
+
+        this.tokenizer.writeToOutput('</tokens>\n');
+        this.tokenizer.closeOutput();
     }
 
-    buildASTxml() {
-        // TODO: syntax analyzer pass
+    buildASTxml(filePath) {
+        this.compilationEngine = new CompilationEngine(this.tokenizer.parsedTokens, filePath);
+        this.compilationEngine.compileClass();
     }
 }
 
