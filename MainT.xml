@@ -9,15 +9,22 @@
   <symbol> ) </symbol>
   <symbol> { </symbol>
   <keyword> var </keyword>
-  <identifier> SquareGame </identifier>
+  <identifier> PongGame </identifier>
   <identifier> game </identifier>
+  <symbol> ; </symbol>
+  <keyword> do </keyword>
+  <identifier> PongGame </identifier>
+  <symbol> . </symbol>
+  <identifier> newInstance </identifier>
+  <symbol> ( </symbol>
+  <symbol> ) </symbol>
   <symbol> ; </symbol>
   <keyword> let </keyword>
   <identifier> game </identifier>
   <symbol> = </symbol>
-  <identifier> SquareGame </identifier>
+  <identifier> PongGame </identifier>
   <symbol> . </symbol>
-  <identifier> new </identifier>
+  <identifier> getInstance </identifier>
   <symbol> ( </symbol>
   <symbol> ) </symbol>
   <symbol> ; </symbol>
