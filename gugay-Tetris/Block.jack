@@ -1,0 +1,300 @@
+class Block {
+    field int ox;
+    field int oy;
+
+    field int blockSize;
+
+    field int mappedShapeSize;
+    field int shapeSize;
+
+    field int shape;
+    field Array mappedShape;
+
+    field int offset;
+    field Array offsetBox;
+    field Array illegalOffsetBox;
+    field int illegalOffsetBoxSize;
+
+    constructor Block new(int x, int y, Array s, int bSize) {
+        let ox = x;
+        let oy = y;
+
+        let shapeSize = 16;
+        let mappedShapeSize = 4;
+
+        let shape = s;
+        let blockSize = bSize;
+
+        let offsetBox = Array.new(16);
+        let illegalOffsetBox = Array.new(16);
+        
+        return this;
+    }
+
+    method void setMappedShape(Array ms) {
+        let mappedShape = ms;
+        return;
+    }
+
+    method void setShape(Array s) {
+        let shape = s;
+        return;
+    }
+    
+    method Array getShape() {
+        return shape;
+    }
+
+    method Array getMappedShape() {
+        return mappedShape;
+    }
+
+    method int getMappedShapeOffset() {
+        return mappedShape[0];
+    }
+
+    // shape, updated ox, oy
+    // return grid mapped shape
+    method Array mapShapeTo(int gridPos, int gridW, int gridH) {
+        var Array mShape;
+        var int i, virtualRow, virtualCol, mShapeIndex;
+
+        let mShapeIndex = 0;
+        let i = 0;
+        let virtualRow = 0;
+        let virtualCol = 0;
+
+        let mShape = Array.new(mappedShapeSize);
+
+        let offset = gridPos;
+
+        while ((i < shapeSize) & (mShapeIndex < mappedShapeSize)) {
+            if (shape[i] = 1) {
+                let mShape[mShapeIndex] = ((gridPos) + (virtualRow * gridW) + (virtualCol));
+                let mShapeIndex = mShapeIndex + 1;
+            }
+
+            let virtualCol = virtualCol + 1;
+            if (virtualCol = 4) {
+                let virtualCol = 0;
+                let virtualRow = virtualRow + 1;
+            }
+
+            let i = i + 1;
+        }
+
+        return mShape;
+    }
+
+    method int getColByIndex(int index, int row, int gridWidth) {
+        return (index - (row * gridWidth)); // mimic index % gridWidth
+    }
+
+    method int getRowByIndex(int index, int gridWidth) {
+        return (index / gridWidth);
+    }
+
+    // 0 - bot
+    // 1 - right\
+    // -1 - left
+    method Array move(int dir, int gridW) {
+        var int i, newPos, row, col, currentRow, updatedRow;
+        var Array movedShape;
+
+        let i = 0;
+        let movedShape = Array.new(mappedShapeSize);
+
+        while (i < mappedShapeSize) {
+            let newPos = mappedShape[i];
+
+            if (dir = 0) {
+                let newPos = (mappedShape[i] + gridW); 
+            }
+
+            if (dir = 1) {
+                let newPos = (mappedShape[i] + 1);
+            }
+
+            if (dir = -1) {
+                let newPos = (mappedShape[i] - 1);
+            }
+
+            if ((dir = 1) | (dir = -1)) {
+                let currentRow = getRowByIndex(mappedShape[i], gridW);
+                let updatedRow = getRowByIndex(newPos, gridW);
+                if (~(currentRow = updatedRow)) {
+                    return mappedShape;
+                }
+            }
+
+            let movedShape[i] = newPos;
+            let i = i + 1;
+        }
+
+        return movedShape;
+    }
+
+    method Array getOffsetBox() {
+        return illegalOffsetBox;
+    }
+
+    method void calculateOffsetBox(int gridW) {
+        var int i, illegalI, virtualRow, virtualCol, coord, currentRealRow;
+        let i = 0;
+        let illegalI = 0;
+        let virtualRow = 0;
+        let virtualCol = 0;
+
+        let currentRealRow = getRowByIndex(offset, gridW);
+        
+        while (i < shapeSize) {
+            let coord = ((offset) + (virtualRow * gridW) + (virtualCol));
+            let offsetBox[i] = coord;
+
+            if (~(getRowByIndex(coord, gridW) = currentRealRow)) {
+                let illegalOffsetBox[illegalI] = coord;
+                let illegalI = illegalI + 1;
+                let illegalOffsetBoxSize = illegalI;
+            }
+            
+            let virtualCol = virtualCol + 1;
+            if (virtualCol = 4) {
+                let virtualCol = 0;
+                let virtualRow = virtualRow + 1;
+                let currentRealRow = currentRealRow + 1;
+            }
+
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+    method int isLegalMoveInOffsets(Array mappedShape, int size) {
+        var int i, i1, isLegal;
+        let i = 0;
+        let isLegal = 0;
+
+        while ((i < size) & (isLegal = 0)) {
+            let i1 = 0;
+
+            while ((i1 < illegalOffsetBoxSize) & (isLegal = 0)) {
+                if (mappedShape[i] = illegalOffsetBox[i1]) {
+                    let isLegal = -1;
+                }
+                let i1 = i1 + 1;
+            }
+            
+            let i = i + 1;
+        }
+
+        return isLegal;
+    }
+
+    method void updateOffset(int dir, int gridW, int gridPos) {
+        // if (dir = -3) {
+        //     let offset = gridPos;
+        // }
+
+        // if (dir = 0) {
+        //     let offset = offset + gridW;
+        // }
+
+        // if (dir = 1) {
+        //     let offset = offset + 1;
+        // }
+
+        // if (dir = -1) {
+        //     let offset = offset - 1;
+        // }
+
+        return;
+    }
+    
+    method Array shiftTo(int dir) {
+        // TODO: decouple move in this maybe
+        return Array.new(1);
+    }
+
+    // TODO: shift down to top row on the grid 
+    // FIXME: we should track it in the grid
+    method Array drop() {
+        return Array.new(1);
+    }
+
+    // TODO: +2 instead of 1 jmp
+    method Array accelerate() {
+        return Array.new(1);
+    }
+
+    method void init() {
+        return;
+    }
+
+    method void update() {
+        return;
+    }
+
+    method void clearDraw(int gridWidth, int gridHeight, int offsetX, int offsetY) {
+        var int i, index, row, col, x1, y1, x2, y2;
+        let i = 0;
+
+        while (i < mappedShapeSize) {
+            let index = mappedShape[i];
+
+            // do Output.printString("P:");
+            // do Output.printInt(mappedShape[i]);
+            // do Output.println();
+
+            // Convert index → (row, col)
+            let row = index / gridWidth;
+            let col = index - (row * gridWidth); // mimic index % gridWidth
+
+            // Convert to screen position
+            let x1 = (col * 10) + (offsetX); // blockSize = 10
+            let y1 = (row * 10) + (offsetY);
+            let x2 = x1 + 10;
+            let y2 = y1 + 10;
+
+            // Draw the rectangle
+            do Screen.setColor(false);
+            do Screen.drawRectangle(x1, y1, x2, y2);
+
+            let i = i + 1;
+        }
+
+         return;
+    }
+
+    method void draw(int gridWidth, int gridHeight, int offsetX, int offsetY) {
+        var int i, index, row, col, x1, y1, x2, y2;
+        let i = 0;
+
+        while (i < mappedShapeSize) {
+            let index = mappedShape[i];
+
+            // do Output.printString("P:");
+            // do Output.printInt(mappedShape[i]);
+            // do Output.println();
+
+            // Convert index → (row, col)
+            let row = index / gridWidth;
+            let col = index - (row * gridWidth); // mimic index % gridWidth
+
+            // Convert to screen position
+            let x1 = (col * 10) + (offsetX); // blockSize = 10
+            let y1 = (row * 10) + (offsetY);
+            let x2 = x1 + 10;
+            let y2 = y1 + 10;
+
+            // Draw the rectangle
+            do Screen.setColor(true);
+            do Screen.drawRectangle(x1, y1, x2, y2);
+
+            let i = i + 1;
+        }
+
+         return;
+    }
+
+}

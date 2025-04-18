@@ -1,0 +1,90 @@
+class BagRandom {
+    field Array bag;        // Array of 7 integers (0 to 6)
+    field int index;        // Current index in the bag
+    field int rngState;     // Internal RNG state for LCG
+
+    constructor BagRandom new() {
+        let bag = Array.new(7);
+        let index = 0;
+        do shuffleWithRNG(123); // Initial seed
+        return this;
+    }
+
+    method void initWithTick(int tick) {
+        let index = 0;
+        do shuffleWithRNG(tick);
+        return;
+    }
+
+    // Sets up the seed for LCG
+    method void seedRNG(int seed) {
+        let rngState = seed;
+        return;
+    }
+
+    // Generates a pseudo-random number in [0, max)
+    method int randomMod(int max) {
+        let rngState = (rngState * 73) + 41;
+        return rngState - ((rngState / max) * max);
+    }
+
+    // Shuffle bag using LCG + Fisher-Yates (Knuth's algorithm P)
+    method void shuffleWithRNG(int seed) {
+        var int i, j, temp;
+
+        // Fill bag with 0 to 6
+        let i = 0;
+        while (i < 7) {
+            let bag[i] = i;
+            let i = i + 1;
+        }
+
+        do seedRNG(seed); // Initialize RNG
+
+        // Shuffle using Fisher-Yates
+        let i = 6;
+        while (i > 0) {
+            let j = randomMod(i + 1);
+
+            // Swap bag[i] and bag[j]
+            let temp = bag[i];
+            let bag[i] = bag[j];
+            let bag[j] = temp;
+
+            let i = i - 1;
+        }
+
+        let index = 0;
+
+        // Optional: Debug print
+        // do printBag();
+
+        return;
+    }
+
+    method int getNext(int tick) {
+        var int value;
+        let value = bag[index];
+        let index = index + 1;
+
+        if (index = 7) {
+            do shuffleWithRNG(tick);
+        }
+
+        return value;
+    }
+
+    // Optional: debug print of shuffled bag
+    method void printBag() {
+        var int i;
+        let i = 0;
+        do Output.printString("Shuffled Bag: ");
+        while (i < 7) {
+            do Output.printInt(bag[i]);
+            do Output.printString(" ");
+            let i = i + 1;
+        }
+        do Output.println();
+        return;
+    }
+}

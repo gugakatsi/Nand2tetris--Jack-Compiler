@@ -1,0 +1,297 @@
+function Game.new 0
+push constant 10
+call Memory.alloc 1
+pop pointer 0
+push constant 4
+call String.new 1
+push constant 77
+call String.appendChar 2
+push constant 65
+call String.appendChar 2
+push constant 73
+call String.appendChar 2
+push constant 78
+call String.appendChar 2
+pop this 4
+push constant 5
+call String.new 1
+push constant 82
+call String.appendChar 2
+push constant 69
+call String.appendChar 2
+push constant 84
+call String.appendChar 2
+push constant 82
+call String.appendChar 2
+push constant 89
+call String.appendChar 2
+pop this 5
+push this 4
+pop this 6
+call EventEmitter.new 0
+pop this 0
+call InputHandler.new 0
+pop this 1
+push pointer 0
+call RetryScene.new 1
+pop this 3
+push pointer 0
+push this 3
+call MainScene.new 2
+pop this 2
+push this 0
+push this 2
+call EventEmitter.injectMainSceneSub 2
+pop temp 0
+push this 0
+push this 3
+call EventEmitter.injectRetrySceneSub 2
+pop temp 0
+push this 0
+push pointer 0
+call EventEmitter.injectGameSub 2
+pop temp 0
+push this 0
+push this 1
+call EventEmitter.injectInputHandlerSub 2
+pop temp 0
+push constant 0
+pop this 7
+push constant 150
+pop this 9
+push constant 0
+pop this 8
+push pointer 0
+return
+function Game.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return
+function Game.handleEvent 0
+push argument 0
+pop pointer 0
+push argument 1
+push constant 1
+eq
+not
+if-goto Game_2
+push argument 2
+push constant 0
+add
+pop pointer 1
+push that 0
+push constant 0
+eq
+not
+if-goto Game_4
+push pointer 0
+push this 4
+push this 5
+call Game.transitionSceneTo 3
+pop temp 0
+goto Game_3
+label Game_4
+push pointer 0
+push this 5
+push this 4
+call Game.transitionSceneTo 3
+pop temp 0
+label Game_3
+goto Game_1
+label Game_2
+label Game_1
+push argument 1
+push constant 4
+eq
+not
+if-goto Game_6
+push argument 2
+push constant 0
+add
+pop pointer 1
+push that 0
+push constant 0
+eq
+not
+if-goto Game_8
+goto Game_7
+label Game_8
+label Game_7
+goto Game_5
+label Game_6
+label Game_5
+push constant 0
+return
+function Game.resetTickIntervalToDefault 0
+push argument 0
+pop pointer 0
+push constant 150
+pop this 9
+push constant 0
+return
+function Game.incTickInterval 1
+push argument 0
+pop pointer 0
+push this 9
+push constant 20
+add
+pop local 0
+push local 0
+pop this 9
+push constant 0
+return
+function Game.decTickInterval 1
+push argument 0
+pop pointer 0
+push this 9
+push constant 20
+sub
+pop local 0
+push local 0
+pop this 9
+push constant 0
+return
+function Game.transitionSceneTo 0
+push argument 0
+pop pointer 0
+call Screen.clearScreen 0
+pop temp 0
+push argument 1
+push constant 0
+eq
+not
+if-goto Game_10
+push this 2
+call MainScene.resetScene 1
+pop temp 0
+push this 3
+call RetryScene.init 1
+pop temp 0
+push this 5
+pop this 6
+goto Game_9
+label Game_10
+push this 3
+call RetryScene.resetScene 1
+pop temp 0
+push this 2
+call MainScene.init 1
+pop temp 0
+push this 4
+pop this 6
+label Game_9
+push constant 0
+return
+function Game.init 0
+push argument 0
+pop pointer 0
+push this 0
+call EventEmitter.init 1
+pop temp 0
+push this 1
+call InputHandler.init 1
+pop temp 0
+push this 2
+call MainScene.init 1
+pop temp 0
+push this 3
+call RetryScene.init 1
+pop temp 0
+push this 1
+push this 0
+call InputHandler.injectEventEmitter 2
+pop temp 0
+push this 2
+push this 0
+call MainScene.injectEventEmitter 2
+pop temp 0
+push this 3
+push this 0
+call RetryScene.injectEventEmitter 2
+pop temp 0
+push constant 0
+return
+function Game.update 0
+push argument 0
+pop pointer 0
+push this 6
+push this 4
+eq
+not
+if-goto Game_12
+push this 7
+push this 8
+sub
+push this 9
+push constant 1
+sub
+gt
+not
+if-goto Game_14
+push this 2
+push this 7
+call MainScene.tick 2
+pop temp 0
+push this 7
+pop this 8
+goto Game_13
+label Game_14
+label Game_13
+push this 2
+push this 7
+call MainScene.update 2
+pop temp 0
+goto Game_11
+label Game_12
+push this 3
+push this 7
+call RetryScene.update 2
+pop temp 0
+label Game_11
+push constant 0
+return
+function Game.draw 0
+push argument 0
+pop pointer 0
+push this 6
+push this 4
+eq
+not
+if-goto Game_16
+push this 2
+call MainScene.draw 1
+pop temp 0
+goto Game_15
+label Game_16
+push this 3
+call RetryScene.draw 1
+pop temp 0
+label Game_15
+push constant 0
+return
+function Game.run 0
+push argument 0
+pop pointer 0
+label Game_17
+push constant 1
+neg
+not
+if-goto Game_18
+push pointer 0
+call Game.update 1
+pop temp 0
+push pointer 0
+call Game.draw 1
+pop temp 0
+push this 7
+push constant 1
+add
+pop this 7
+goto Game_17
+label Game_18
+push constant 0
+return

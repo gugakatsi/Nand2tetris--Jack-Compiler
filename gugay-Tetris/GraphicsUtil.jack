@@ -1,0 +1,14 @@
+class GraphicsUtil {
+    field int currentLevel;
+    field int currentGameSpeed;
+
+    constructor GraphicsUtil new() {
+
+        return this;
+    }
+
+    method void init() {
+        return;
+    }
+
+}

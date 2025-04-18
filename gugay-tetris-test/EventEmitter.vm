@@ -1,0 +1,78 @@
+function EventEmitter.new 0
+push constant 5
+call Memory.alloc 1
+pop pointer 0
+push constant 2
+pop this 0
+push pointer 0
+return
+function EventEmitter.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return
+function EventEmitter.init 0
+push argument 0
+pop pointer 0
+push constant 0
+return
+function EventEmitter.injectMainSceneSub 0
+push argument 0
+pop pointer 0
+push argument 1
+pop this 1
+push constant 0
+return
+function EventEmitter.injectRetrySceneSub 0
+push argument 0
+pop pointer 0
+push argument 1
+pop this 2
+push constant 0
+return
+function EventEmitter.injectGameSub 0
+push argument 0
+pop pointer 0
+push argument 1
+pop this 3
+push constant 0
+return
+function EventEmitter.injectInputHandlerSub 0
+push argument 0
+pop pointer 0
+push argument 1
+pop this 4
+push constant 0
+return
+function EventEmitter.emit 0
+push argument 0
+pop pointer 0
+push this 1
+push argument 1
+push argument 2
+push argument 3
+call MainScene.handleEvent 4
+pop temp 0
+push this 2
+push argument 1
+push argument 2
+push argument 3
+call RetryScene.handleEvent 4
+pop temp 0
+push this 3
+push argument 1
+push argument 2
+push argument 3
+call Game.handleEvent 4
+pop temp 0
+push this 4
+push argument 1
+push argument 2
+push argument 3
+call InputHandler.handleEvent 4
+pop temp 0
+push constant 0
+return

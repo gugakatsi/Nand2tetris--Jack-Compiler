@@ -1,0 +1,921 @@
+function Grid.new 0
+    push constant 7
+    call Memory.alloc 1
+    pop pointer 0
+    push argument 2
+    pop this 2
+    push argument 3
+    pop this 3
+    push argument 0
+    pop this 0
+    push argument 1
+    pop this 1
+    push constant 10
+    pop this 6
+    push argument 2
+    push argument 3
+    call Math.multiply 2
+    pop this 4
+    push this 4
+    call Array.new 1
+    pop this 5
+    push pointer 0
+    call Grid.simulateFullLines 1
+    pop temp 0
+    push pointer 0
+    return
+function Grid.dipose 0
+    push argument 0
+    pop pointer 0
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    push constant 0
+    return
+function Grid.init 0
+    push argument 0
+    pop pointer 0
+    push pointer 0
+    call Grid.initGridArray 1
+    pop temp 0
+    push constant 0
+    return
+function Grid.getGridArray 0
+    push argument 0
+    pop pointer 0
+    push this 5
+    return
+function Grid.initGridArray 1
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Grid_0
+    push local 0
+    push this 4
+    lt
+    not
+    if-goto Grid_1
+    push local 0
+    push this 5
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_0
+label Grid_1
+    push constant 0
+    return
+function Grid.clear 0
+    push argument 0
+    pop pointer 0
+    push pointer 0
+    call Grid.initGridArray 1
+    pop temp 0
+    push constant 0
+    return
+function Grid.simulateFullLines 0
+    push argument 0
+    pop pointer 0
+    push constant 0
+    return
+function Grid.clearFullLines 9
+    push argument 0
+    pop pointer 0
+    push this 2
+    push constant 1
+    sub
+    pop local 2
+    push constant 0
+    pop local 0
+    push local 2
+    pop local 1
+    push constant 1
+    neg
+    pop local 3
+    push constant 0
+    pop local 7
+    push constant 0
+    pop local 6
+    push constant 1
+    neg
+    pop local 8
+    push constant 1
+    neg
+    pop local 4
+    push constant 1
+    neg
+    pop local 5
+label Grid_2
+    push local 0
+    push this 4
+    push local 2
+    sub
+    lt
+    push local 1
+    push this 4
+    lt
+    and
+    not
+    if-goto Grid_3
+    push pointer 0
+    push local 0
+    push local 1
+    call Grid.isRowFull 3
+    pop local 4
+    push local 4
+    push constant 0
+    eq
+    not
+    if-goto Grid_5
+    push local 6
+    push constant 1
+    add
+    pop local 6
+    push local 0
+    pop local 8
+    push pointer 0
+    push local 0
+    call Grid.clearRow 2
+    pop temp 0
+    push pointer 0
+    push local 3
+    push local 7
+    push local 0
+    call Grid.shiftDownRowsFrom 4
+    pop temp 0
+    push local 0
+    pop local 3
+    goto Grid_4
+label Grid_5
+    push pointer 0
+    push local 0
+    push local 1
+    call Grid.isRowClear 3
+    pop local 5
+    push local 5
+    push constant 1
+    neg
+    eq
+    not
+    if-goto Grid_7
+    push local 0
+    pop local 3
+    push local 7
+    push constant 1
+    add
+    pop local 7
+    goto Grid_6
+label Grid_7
+    push constant 0
+    pop local 7
+label Grid_6
+label Grid_4
+    push local 0
+    push this 2
+    add
+    pop local 0
+    push local 0
+    push local 2
+    add
+    pop local 1
+    goto Grid_2
+label Grid_3
+    push pointer 0
+    call Grid.drawGrid 1
+    pop temp 0
+    push local 6
+    return
+function Grid.isRowFull 3
+    push argument 0
+    pop pointer 0
+    push argument 1
+    pop local 0
+    push argument 2
+    pop local 1
+    push constant 0
+    pop local 2
+label Grid_8
+    push local 0
+    push local 1
+    lt
+    push local 2
+    push constant 0
+    eq
+    and
+    not
+    if-goto Grid_9
+    push local 0
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    push constant 0
+    eq
+    push local 1
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    push constant 0
+    eq
+    or
+    not
+    if-goto Grid_11
+    push constant 1
+    neg
+    pop local 2
+    goto Grid_10
+label Grid_11
+label Grid_10
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    push local 1
+    push constant 1
+    sub
+    pop local 1
+    goto Grid_8
+label Grid_9
+    push local 2
+    return
+function Grid.isRowClear 3
+    push argument 0
+    pop pointer 0
+    push argument 1
+    pop local 0
+    push argument 2
+    pop local 1
+    push constant 0
+    pop local 2
+label Grid_12
+    push local 0
+    push local 1
+    lt
+    push local 2
+    push constant 0
+    eq
+    and
+    not
+    if-goto Grid_13
+    push local 0
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    push constant 1
+    eq
+    push local 1
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    push constant 1
+    eq
+    or
+    not
+    if-goto Grid_15
+    push constant 1
+    neg
+    pop local 2
+    goto Grid_14
+label Grid_15
+label Grid_14
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    push local 1
+    push constant 1
+    sub
+    pop local 1
+    goto Grid_12
+label Grid_13
+    push local 2
+    return
+function Grid.clearRow 0
+    push argument 0
+    pop pointer 0
+    push pointer 0
+    push argument 1
+    push constant 0
+    call Grid.fillRow 3
+    pop temp 0
+    push pointer 0
+    push argument 1
+    call Grid.clearDrawRow 2
+    pop temp 0
+    push constant 0
+    return
+function Grid.clearDrawRow 6
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+    push argument 1
+    push this 2
+    call Math.divide 2
+    pop local 5
+label Grid_16
+    push local 0
+    push this 2
+    lt
+    not
+    if-goto Grid_17
+    push this 0
+    push local 0
+    push this 6
+    call Math.multiply 2
+    add
+    pop local 1
+    push this 1
+    push local 5
+    push this 6
+    call Math.multiply 2
+    add
+    pop local 2
+    push local 1
+    push this 6
+    add
+    pop local 3
+    push local 2
+    push this 6
+    add
+    pop local 4
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push local 1
+    push local 2
+    push local 3
+    push local 4
+    call Screen.drawRectangle 4
+    pop temp 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_16
+label Grid_17
+    push constant 0
+    return
+function Grid.fillRow 2
+    push argument 0
+    pop pointer 0
+    push argument 1
+    pop local 0
+    push argument 1
+    push this 2
+    push constant 1
+    sub
+    add
+    pop local 1
+label Grid_18
+    push local 0
+    push local 1
+    lt
+    not
+    if-goto Grid_19
+    push local 0
+    push this 5
+    add
+    push argument 2
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 1
+    push this 5
+    add
+    push argument 2
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    push local 1
+    push constant 1
+    sub
+    pop local 1
+    goto Grid_18
+label Grid_19
+    push constant 0
+    return
+function Grid.copyRowToTarget 4
+    push argument 0
+    pop pointer 0
+    push argument 1
+    pop local 0
+    push local 0
+    push this 2
+    push constant 1
+    sub
+    add
+    pop local 1
+    push argument 2
+    pop local 2
+    push local 2
+    push this 2
+    push constant 1
+    sub
+    add
+    pop local 3
+label Grid_20
+    push local 0
+    push local 1
+    lt
+    not
+    if-goto Grid_21
+    push local 2
+    push this 5
+    add
+    push local 0
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 3
+    push this 5
+    add
+    push local 1
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    push local 1
+    push constant 1
+    sub
+    pop local 1
+    push local 2
+    push constant 1
+    add
+    pop local 2
+    push local 3
+    push constant 1
+    sub
+    pop local 3
+    goto Grid_20
+label Grid_21
+    push constant 0
+    return
+function Grid.shiftDownRowsFrom 5
+    push argument 0
+    pop pointer 0
+    push argument 1
+    pop local 0
+    push argument 1
+    push this 2
+    push constant 1
+    sub
+    add
+    pop local 1
+    push argument 2
+    pop local 4
+    push argument 3
+    pop local 3
+    push constant 10
+    call String.new 1
+    push constant 83
+    call String.appendChar 2
+    push constant 72
+    call String.appendChar 2
+    push constant 73
+    call String.appendChar 2
+    push constant 70
+    call String.appendChar 2
+    push constant 84
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 68
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 87
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    push argument 2
+    call Output.printInt 1
+    pop temp 0
+    call Output.println 0
+    pop temp 0
+label Grid_22
+    push local 4
+    push constant 0
+    gt
+    not
+    if-goto Grid_23
+    push pointer 0
+    push local 0
+    push local 3
+    call Grid.copyRowToTarget 3
+    pop temp 0
+    push pointer 0
+    push local 0
+    call Grid.clearRow 2
+    pop temp 0
+    push local 3
+    push this 2
+    sub
+    pop local 3
+    push local 0
+    push this 2
+    sub
+    pop local 0
+    push local 4
+    push constant 1
+    sub
+    pop local 4
+    goto Grid_22
+label Grid_23
+    push constant 0
+    return
+function Grid.lockPiece 1
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Grid_24
+    push local 0
+    push argument 2
+    lt
+    not
+    if-goto Grid_25
+    push local 0
+    push argument 1
+    add
+    pop pointer 1
+    push that 0
+    push this 5
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_24
+label Grid_25
+    push constant 0
+    return
+function Grid.canPlacePiece 2
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+    push constant 0
+    pop local 1
+label Grid_26
+    push local 0
+    push argument 2
+    lt
+    push local 1
+    push constant 0
+    eq
+    and
+    not
+    if-goto Grid_27
+    push local 0
+    push argument 1
+    add
+    pop pointer 1
+    push that 0
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    push constant 1
+    eq
+    not
+    if-goto Grid_29
+    push constant 1
+    neg
+    pop local 1
+    goto Grid_28
+label Grid_29
+label Grid_28
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_26
+label Grid_27
+    push local 1
+    return
+function Grid.isShapeTightlyGrouped 0
+    push argument 0
+    pop pointer 0
+    push constant 0
+    return
+function Grid.collidesWithRockBottom 2
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+    push constant 1
+    neg
+    pop local 1
+label Grid_30
+    push local 0
+    push argument 2
+    lt
+    not
+    if-goto Grid_31
+    push local 0
+    push argument 1
+    add
+    pop pointer 1
+    push that 0
+    push this 4
+    push constant 1
+    sub
+    gt
+    not
+    if-goto Grid_33
+    push constant 0
+    pop local 1
+    goto Grid_32
+label Grid_33
+label Grid_32
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_30
+label Grid_31
+    push local 1
+    return
+function Grid.drawGridLines 3
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Grid_34
+    push local 0
+    push this 2
+    push constant 1
+    add
+    lt
+    not
+    if-goto Grid_35
+    push this 0
+    push local 0
+    push this 6
+    call Math.multiply 2
+    add
+    pop local 1
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push local 1
+    push this 1
+    push local 1
+    push this 1
+    push this 3
+    push this 6
+    call Math.multiply 2
+    add
+    call Screen.drawLine 4
+    pop temp 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_34
+label Grid_35
+    push constant 0
+    pop local 0
+label Grid_36
+    push local 0
+    push this 3
+    push constant 1
+    add
+    lt
+    not
+    if-goto Grid_37
+    push this 1
+    push local 0
+    push this 6
+    call Math.multiply 2
+    add
+    pop local 2
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push this 0
+    push local 2
+    push this 0
+    push this 2
+    push this 6
+    call Math.multiply 2
+    add
+    push local 2
+    call Screen.drawLine 4
+    pop temp 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_36
+label Grid_37
+    push constant 0
+    return
+function Grid.drawBorder 5
+    push argument 0
+    pop pointer 0
+    push constant 5
+    pop local 2
+    push this 2
+    push constant 10
+    call Math.multiply 2
+    pop local 0
+    push this 3
+    push constant 10
+    call Math.multiply 2
+    pop local 1
+    push constant 0
+    pop local 3
+    push constant 0
+    pop local 4
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push this 0
+    push this 1
+    push this 0
+    push local 0
+    add
+    push this 1
+    call Screen.drawLine 4
+    pop temp 0
+    push this 0
+    push this 1
+    push local 1
+    add
+    push this 0
+    push local 0
+    add
+    push this 1
+    push local 1
+    add
+    call Screen.drawLine 4
+    pop temp 0
+    push this 0
+    push this 1
+    push this 0
+    push this 1
+    push local 1
+    add
+    call Screen.drawLine 4
+    pop temp 0
+    push this 0
+    push local 0
+    add
+    push this 1
+    push this 0
+    push local 0
+    add
+    push this 1
+    push local 1
+    add
+    call Screen.drawLine 4
+    pop temp 0
+    push constant 0
+    return
+function Grid.drawGrid 10
+    push argument 0
+    pop pointer 0
+    push this 0
+    pop local 7
+    push this 1
+    pop local 8
+    push constant 0
+    pop local 0
+    push constant 0
+    pop local 1
+label Grid_38
+    push local 0
+    push this 3
+    lt
+    not
+    if-goto Grid_39
+    push constant 0
+    pop local 1
+label Grid_40
+    push local 1
+    push this 2
+    lt
+    not
+    if-goto Grid_41
+    push local 0
+    push this 2
+    call Math.multiply 2
+    push local 1
+    add
+    pop local 9
+    push local 9
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    push constant 1
+    eq
+    not
+    if-goto Grid_43
+    push local 1
+    push this 6
+    call Math.multiply 2
+    push local 7
+    add
+    pop local 3
+    push local 0
+    push this 6
+    call Math.multiply 2
+    push local 8
+    add
+    pop local 4
+    push local 3
+    push this 6
+    add
+    pop local 5
+    push local 4
+    push this 6
+    add
+    pop local 6
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push local 3
+    push local 4
+    push local 5
+    push local 6
+    call Screen.drawRectangle 4
+    pop temp 0
+    goto Grid_42
+label Grid_43
+label Grid_42
+    push local 1
+    push constant 1
+    add
+    pop local 1
+    goto Grid_40
+label Grid_41
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_38
+label Grid_39
+    push constant 0
+    return
+function Grid.update 0
+    push argument 0
+    pop pointer 0
+    push constant 0
+    return
+function Grid.draw 0
+    push argument 0
+    pop pointer 0
+    push pointer 0
+    call Grid.drawGridLines 1
+    pop temp 0
+    push pointer 0
+    call Grid.drawGrid 1
+    pop temp 0
+    push pointer 0
+    call Grid.drawBorder 1
+    pop temp 0
+    push constant 0
+    return

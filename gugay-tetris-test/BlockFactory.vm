@@ -1,0 +1,1677 @@
+function BlockFactory.new 0
+push constant 37
+call Memory.alloc 1
+pop pointer 0
+push constant 16
+pop this 36
+push pointer 0
+call BlockFactory.initTypes 1
+pop temp 0
+push pointer 0
+call BlockFactory.initMatrixes 1
+pop temp 0
+push pointer 0
+call BlockFactory.initRotationCheckers 1
+pop temp 0
+push pointer 0
+return
+function BlockFactory.initTypes 0
+push argument 0
+pop pointer 0
+push constant 0
+pop this 8
+push constant 1
+pop this 10
+push constant 2
+pop this 15
+push constant 3
+pop this 20
+push constant 4
+pop this 25
+push constant 5
+pop this 30
+push constant 6
+pop this 35
+push constant 0
+return
+function BlockFactory.initMatrixes 0
+push argument 0
+pop pointer 0
+push this 36
+call Array.new 1
+pop this 0
+push pointer 0
+push this 0
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 0
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 0
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 0
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 0
+push constant 7
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 1
+push pointer 0
+push this 1
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 1
+push constant 2
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 1
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 1
+push constant 10
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 1
+push constant 14
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 2
+push pointer 0
+push this 2
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 2
+push constant 8
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 2
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 2
+push constant 10
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 2
+push constant 11
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 3
+push pointer 0
+push this 3
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 3
+push constant 2
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 3
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 3
+push constant 10
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 3
+push constant 14
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 9
+push pointer 0
+push this 9
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 9
+push constant 0
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 9
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 9
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 9
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 11
+push pointer 0
+push this 11
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 11
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 11
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 11
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 11
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 12
+push pointer 0
+push this 12
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 12
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 12
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 12
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 12
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 13
+push pointer 0
+push this 13
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 13
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 13
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 13
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 13
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 14
+push pointer 0
+push this 14
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 14
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 14
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 14
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 14
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 16
+push pointer 0
+push this 16
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 16
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 16
+push constant 2
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 16
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 16
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 17
+push pointer 0
+push this 17
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 17
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 17
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 17
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 17
+push constant 10
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 18
+push pointer 0
+push this 18
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 18
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 18
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 18
+push constant 8
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 18
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 19
+push pointer 0
+push this 19
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 19
+push constant 0
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 19
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 19
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 19
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 21
+push pointer 0
+push this 21
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 21
+push constant 0
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 21
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 21
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 21
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 22
+push pointer 0
+push this 22
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 22
+push constant 2
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 22
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 22
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 22
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 23
+push pointer 0
+push this 23
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 23
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 23
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 23
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 23
+push constant 10
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 24
+push pointer 0
+push this 24
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 24
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 24
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 24
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 24
+push constant 8
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 26
+push pointer 0
+push this 26
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 26
+push constant 0
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 26
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 26
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 26
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 27
+push pointer 0
+push this 27
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 27
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 27
+push constant 2
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 27
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 27
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 28
+push pointer 0
+push this 28
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 28
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 28
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 28
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 28
+push constant 10
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 29
+push pointer 0
+push this 29
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 29
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 29
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 29
+push constant 8
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 29
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 31
+push pointer 0
+push this 31
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 31
+push constant 2
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 31
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 31
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 31
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 32
+push pointer 0
+push this 32
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 32
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 32
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 32
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 32
+push constant 10
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 33
+push pointer 0
+push this 33
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 33
+push constant 4
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 33
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 33
+push constant 6
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 33
+push constant 8
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 36
+call Array.new 1
+pop this 34
+push pointer 0
+push this 34
+push constant 0
+call BlockFactory.fillArrValuesWith 3
+pop temp 0
+push this 34
+push constant 0
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 34
+push constant 1
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 34
+push constant 5
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 34
+push constant 9
+add
+push constant 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push constant 0
+return
+function BlockFactory.initRotationCheckers 0
+push argument 0
+pop pointer 0
+push constant 3
+call Array.new 1
+pop this 4
+push this 4
+push constant 0
+add
+push constant 1
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 4
+push constant 1
+add
+push constant 1
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 4
+push constant 2
+add
+push constant 1
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push constant 3
+call Array.new 1
+pop this 5
+push this 5
+push constant 0
+add
+push constant 10
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 5
+push constant 1
+add
+push constant 10
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 5
+push constant 2
+add
+push constant 10
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push constant 3
+call Array.new 1
+pop this 6
+push this 6
+push constant 0
+add
+push constant 1
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 6
+push constant 1
+add
+push constant 1
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 6
+push constant 2
+add
+push constant 1
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push constant 3
+call Array.new 1
+pop this 7
+push this 7
+push constant 0
+add
+push constant 10
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 7
+push constant 1
+add
+push constant 10
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 7
+push constant 2
+add
+push constant 10
+neg
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push constant 0
+return
+function BlockFactory.isValidRotation 5
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+push constant 0
+pop local 1
+push argument 4
+push constant 0
+eq
+not
+if-goto BlockFactory_2
+push this 4
+pop local 2
+goto BlockFactory_1
+label BlockFactory_2
+label BlockFactory_1
+push argument 4
+push constant 1
+eq
+not
+if-goto BlockFactory_4
+push this 5
+pop local 2
+goto BlockFactory_3
+label BlockFactory_4
+label BlockFactory_3
+push argument 4
+push constant 2
+eq
+not
+if-goto BlockFactory_6
+push this 6
+pop local 2
+goto BlockFactory_5
+label BlockFactory_6
+label BlockFactory_5
+push argument 4
+push constant 3
+eq
+not
+if-goto BlockFactory_8
+push this 7
+pop local 2
+goto BlockFactory_7
+label BlockFactory_8
+label BlockFactory_7
+label BlockFactory_9
+push local 0
+push argument 2
+push constant 1
+sub
+lt
+push local 1
+push constant 0
+eq
+and
+not
+if-goto BlockFactory_10
+push argument 1
+push local 0
+push constant 1
+add
+add
+pop pointer 1
+push that 0
+push argument 1
+push local 0
+add
+pop pointer 1
+push that 0
+sub
+push local 2
+push local 0
+add
+pop pointer 1
+push that 0
+eq
+not
+not
+if-goto BlockFactory_12
+push constant 1
+neg
+pop local 1
+goto BlockFactory_11
+label BlockFactory_12
+label BlockFactory_11
+push argument 4
+push constant 0
+eq
+push argument 4
+push constant 2
+eq
+or
+not
+if-goto BlockFactory_14
+push argument 1
+push local 0
+add
+pop pointer 1
+push that 0
+push constant 10
+call Math.divide 2
+pop local 3
+push argument 1
+push local 0
+push constant 1
+add
+add
+pop pointer 1
+push that 0
+push constant 10
+call Math.divide 2
+pop local 4
+push local 3
+push local 4
+eq
+not
+not
+if-goto BlockFactory_16
+push constant 1
+neg
+pop local 1
+goto BlockFactory_15
+label BlockFactory_16
+label BlockFactory_15
+goto BlockFactory_13
+label BlockFactory_14
+label BlockFactory_13
+push local 0
+push constant 1
+add
+pop local 0
+goto BlockFactory_9
+label BlockFactory_10
+push local 1
+return
+function BlockFactory.fillArrValuesWith 1
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label BlockFactory_17
+push local 0
+push this 36
+lt
+not
+if-goto BlockFactory_18
+push argument 1
+push local 0
+add
+push constant 0
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push local 0
+push constant 1
+add
+pop local 0
+goto BlockFactory_17
+label BlockFactory_18
+push constant 0
+return
+function BlockFactory.init 0
+push argument 0
+pop pointer 0
+push constant 0
+return
+function BlockFactory.getBlockFor 0
+push argument 0
+pop pointer 0
+push argument 1
+push this 8
+eq
+not
+if-goto BlockFactory_20
+push argument 2
+push constant 0
+eq
+not
+if-goto BlockFactory_22
+push this 0
+return
+goto BlockFactory_21
+label BlockFactory_22
+label BlockFactory_21
+push argument 2
+push constant 1
+eq
+not
+if-goto BlockFactory_24
+push this 1
+return
+goto BlockFactory_23
+label BlockFactory_24
+label BlockFactory_23
+push argument 2
+push constant 2
+eq
+not
+if-goto BlockFactory_26
+push this 2
+return
+goto BlockFactory_25
+label BlockFactory_26
+label BlockFactory_25
+push argument 2
+push constant 3
+eq
+not
+if-goto BlockFactory_28
+push this 3
+return
+goto BlockFactory_27
+label BlockFactory_28
+label BlockFactory_27
+goto BlockFactory_19
+label BlockFactory_20
+label BlockFactory_19
+push argument 1
+push this 10
+eq
+not
+if-goto BlockFactory_30
+push argument 2
+push constant 0
+eq
+not
+if-goto BlockFactory_32
+push this 9
+return
+goto BlockFactory_31
+label BlockFactory_32
+label BlockFactory_31
+push argument 2
+push constant 1
+eq
+not
+if-goto BlockFactory_34
+push this 9
+return
+goto BlockFactory_33
+label BlockFactory_34
+label BlockFactory_33
+push argument 2
+push constant 2
+eq
+not
+if-goto BlockFactory_36
+push this 9
+return
+goto BlockFactory_35
+label BlockFactory_36
+label BlockFactory_35
+push argument 2
+push constant 3
+eq
+not
+if-goto BlockFactory_38
+push this 9
+return
+goto BlockFactory_37
+label BlockFactory_38
+label BlockFactory_37
+goto BlockFactory_29
+label BlockFactory_30
+label BlockFactory_29
+push argument 1
+push this 15
+eq
+not
+if-goto BlockFactory_40
+push argument 2
+push constant 0
+eq
+not
+if-goto BlockFactory_42
+push this 11
+return
+goto BlockFactory_41
+label BlockFactory_42
+label BlockFactory_41
+push argument 2
+push constant 1
+eq
+not
+if-goto BlockFactory_44
+push this 12
+return
+goto BlockFactory_43
+label BlockFactory_44
+label BlockFactory_43
+push argument 2
+push constant 2
+eq
+not
+if-goto BlockFactory_46
+push this 13
+return
+goto BlockFactory_45
+label BlockFactory_46
+label BlockFactory_45
+push argument 2
+push constant 3
+eq
+not
+if-goto BlockFactory_48
+push this 14
+return
+goto BlockFactory_47
+label BlockFactory_48
+label BlockFactory_47
+goto BlockFactory_39
+label BlockFactory_40
+label BlockFactory_39
+push argument 1
+push this 20
+eq
+not
+if-goto BlockFactory_50
+push argument 2
+push constant 0
+eq
+not
+if-goto BlockFactory_52
+push this 16
+return
+goto BlockFactory_51
+label BlockFactory_52
+label BlockFactory_51
+push argument 2
+push constant 1
+eq
+not
+if-goto BlockFactory_54
+push this 17
+return
+goto BlockFactory_53
+label BlockFactory_54
+label BlockFactory_53
+push argument 2
+push constant 2
+eq
+not
+if-goto BlockFactory_56
+push this 18
+return
+goto BlockFactory_55
+label BlockFactory_56
+label BlockFactory_55
+push argument 2
+push constant 3
+eq
+not
+if-goto BlockFactory_58
+push this 19
+return
+goto BlockFactory_57
+label BlockFactory_58
+label BlockFactory_57
+goto BlockFactory_49
+label BlockFactory_50
+label BlockFactory_49
+push argument 1
+push this 25
+eq
+not
+if-goto BlockFactory_60
+push argument 2
+push constant 0
+eq
+not
+if-goto BlockFactory_62
+push this 21
+return
+goto BlockFactory_61
+label BlockFactory_62
+label BlockFactory_61
+push argument 2
+push constant 1
+eq
+not
+if-goto BlockFactory_64
+push this 22
+return
+goto BlockFactory_63
+label BlockFactory_64
+label BlockFactory_63
+push argument 2
+push constant 2
+eq
+not
+if-goto BlockFactory_66
+push this 23
+return
+goto BlockFactory_65
+label BlockFactory_66
+label BlockFactory_65
+push argument 2
+push constant 3
+eq
+not
+if-goto BlockFactory_68
+push this 24
+return
+goto BlockFactory_67
+label BlockFactory_68
+label BlockFactory_67
+goto BlockFactory_59
+label BlockFactory_60
+label BlockFactory_59
+push argument 1
+push this 30
+eq
+not
+if-goto BlockFactory_70
+push argument 2
+push constant 0
+eq
+not
+if-goto BlockFactory_72
+push this 26
+return
+goto BlockFactory_71
+label BlockFactory_72
+label BlockFactory_71
+push argument 2
+push constant 1
+eq
+not
+if-goto BlockFactory_74
+push this 27
+return
+goto BlockFactory_73
+label BlockFactory_74
+label BlockFactory_73
+push argument 2
+push constant 2
+eq
+not
+if-goto BlockFactory_76
+push this 28
+return
+goto BlockFactory_75
+label BlockFactory_76
+label BlockFactory_75
+push argument 2
+push constant 3
+eq
+not
+if-goto BlockFactory_78
+push this 29
+return
+goto BlockFactory_77
+label BlockFactory_78
+label BlockFactory_77
+goto BlockFactory_69
+label BlockFactory_70
+label BlockFactory_69
+push argument 1
+push this 35
+eq
+not
+if-goto BlockFactory_80
+push argument 2
+push constant 0
+eq
+not
+if-goto BlockFactory_82
+push this 31
+return
+goto BlockFactory_81
+label BlockFactory_82
+label BlockFactory_81
+push argument 2
+push constant 1
+eq
+not
+if-goto BlockFactory_84
+push this 32
+return
+goto BlockFactory_83
+label BlockFactory_84
+label BlockFactory_83
+push argument 2
+push constant 2
+eq
+not
+if-goto BlockFactory_86
+push this 33
+return
+goto BlockFactory_85
+label BlockFactory_86
+label BlockFactory_85
+push argument 2
+push constant 3
+eq
+not
+if-goto BlockFactory_88
+push this 34
+return
+goto BlockFactory_87
+label BlockFactory_88
+label BlockFactory_87
+goto BlockFactory_79
+label BlockFactory_80
+label BlockFactory_79
+push constant 1
+call Array.new 1
+return

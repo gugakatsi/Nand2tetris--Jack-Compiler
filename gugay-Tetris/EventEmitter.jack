@@ -1,0 +1,56 @@
+// EventEmitter.jack
+class EventEmitter {
+    field int subscriberCount;
+    // Hardcoded cause jack doesn't support inheritance
+    field MainScene mainSceneSub;
+    field RetryScene retrySceneSub;
+    field Game gameSub; 
+    field InputHandler inputHandlerSub;
+
+    constructor EventEmitter new() {
+        let subscriberCount = 2;
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void init() {
+        return;
+    }
+
+    method void injectMainSceneSub(MainScene scene) {
+        let mainSceneSub = scene;
+        return;
+    }
+
+    method void injectRetrySceneSub(RetryScene scene) {
+        let retrySceneSub = scene;
+        return;
+    }
+
+    method void injectGameSub(Game game) {
+        let gameSub = game;
+        return;
+    }
+
+    method void injectInputHandlerSub(InputHandler inputHandler) {
+        let inputHandlerSub = inputHandler;
+        return;
+    }
+    
+    // Emit an event to all subscribers.
+    // 0 - Keyboard event
+    // 1 - Scene ( handled by Game to transition )
+    // 2 - Score ( handled by RetryScene for example )
+    // 3 - 
+    method void emit(int eventType, Array data, int dataSize) {
+        do mainSceneSub.handleEvent(eventType, data, dataSize);
+        do retrySceneSub.handleEvent(eventType, data, dataSize);
+        do gameSub.handleEvent(eventType, data, dataSize);
+        do inputHandlerSub.handleEvent(eventType, data, dataSize);
+        return;
+    }
+}

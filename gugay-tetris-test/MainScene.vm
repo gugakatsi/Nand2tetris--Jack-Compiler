@@ -1,0 +1,783 @@
+function MainScene.new 0
+push constant 18
+call Memory.alloc 1
+pop pointer 0
+push argument 0
+pop this 0
+push argument 1
+pop this 1
+push pointer 0
+call MainScene.init 1
+pop temp 0
+push pointer 0
+return
+function MainScene.resetScene 0
+push argument 0
+pop pointer 0
+push this 3
+call Grid.init 1
+pop temp 0
+push pointer 0
+call MainScene.despawnBlock 1
+pop temp 0
+push constant 0
+return
+function MainScene.init 0
+push argument 0
+pop pointer 0
+push constant 15
+push constant 15
+push constant 10
+push constant 20
+call Grid.new 4
+pop this 3
+call BlockFactory.new 0
+pop this 7
+call BagRandom.new 0
+pop this 4
+push constant 135
+push constant 15
+call Scores.new 2
+pop this 5
+push this 4
+push constant 1
+call BagRandom.getNext 2
+pop this 13
+push constant 0
+push constant 10
+push constant 20
+push this 7
+call NextShapeLabel.new 4
+pop this 6
+push this 5
+call Scores.printScore 1
+pop temp 0
+push this 6
+call NextShapeLabel.printLabel 1
+pop temp 0
+push pointer 0
+call MainScene.initPlayerActionQueue 1
+pop temp 0
+push pointer 0
+push constant 123
+call MainScene.spawnBlock 2
+pop temp 0
+push this 6
+push this 13
+call NextShapeLabel.setNextShapeIndex 2
+pop temp 0
+push this 6
+call NextShapeLabel.draw 1
+pop temp 0
+push constant 0
+pop this 16
+push constant 1
+pop this 17
+push pointer 0
+call MainScene.initPlayerActionQueue 1
+pop temp 0
+push constant 0
+return
+function MainScene.checkForGameOver 2
+push argument 0
+pop pointer 0
+push constant 0
+pop local 1
+label MainScene_1
+push local 1
+push constant 4
+lt
+push this 16
+push constant 0
+eq
+and
+not
+if-goto MainScene_2
+push argument 1
+push local 1
+add
+pop pointer 1
+push that 0
+push constant 30
+lt
+not
+if-goto MainScene_4
+push constant 1
+neg
+pop this 16
+push constant 1
+call Array.new 1
+pop local 0
+push local 0
+push constant 0
+add
+push constant 0
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 0
+push constant 0
+push constant 1
+call Game.transitionSceneTo 3
+pop temp 0
+goto MainScene_3
+label MainScene_4
+label MainScene_3
+push local 1
+push constant 1
+add
+pop local 1
+goto MainScene_1
+label MainScene_2
+push constant 0
+return
+function MainScene.initPlayerActionQueue 0
+push argument 0
+pop pointer 0
+push constant 100
+call Array.new 1
+pop this 14
+push constant 0
+pop this 15
+push constant 0
+return
+function MainScene.addToPlayerActionQ 0
+push argument 0
+pop pointer 0
+push this 15
+push constant 99
+gt
+not
+if-goto MainScene_6
+push constant 13
+call String.new 1
+push constant 79
+call String.appendChar 2
+push constant 85
+call String.appendChar 2
+push constant 84
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 79
+call String.appendChar 2
+push constant 70
+call String.appendChar 2
+push constant 32
+call String.appendChar 2
+push constant 66
+call String.appendChar 2
+push constant 79
+call String.appendChar 2
+push constant 85
+call String.appendChar 2
+push constant 78
+call String.appendChar 2
+push constant 68
+call String.appendChar 2
+push constant 83
+call String.appendChar 2
+call Output.printString 1
+pop temp 0
+push constant 0
+return
+goto MainScene_5
+label MainScene_6
+label MainScene_5
+push this 14
+push this 15
+add
+push argument 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 15
+push constant 1
+add
+pop this 15
+push constant 0
+return
+function MainScene.printArray 1
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label MainScene_7
+push local 0
+push argument 2
+lt
+not
+if-goto MainScene_8
+push argument 1
+push local 0
+add
+pop pointer 1
+push that 0
+call Output.printInt 1
+pop temp 0
+push constant 1
+call String.new 1
+push constant 32
+call String.appendChar 2
+call Output.printString 1
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto MainScene_7
+label MainScene_8
+call Output.println 0
+pop temp 0
+push constant 0
+return
+function MainScene.injectEventEmitter 0
+push argument 0
+pop pointer 0
+push argument 1
+pop this 2
+push constant 0
+return
+function MainScene.handleEvent 0
+push argument 0
+pop pointer 0
+push argument 1
+push constant 5
+eq
+not
+if-goto MainScene_10
+push argument 2
+push constant 0
+eq
+not
+if-goto MainScene_12
+goto MainScene_11
+label MainScene_12
+label MainScene_11
+push argument 2
+push constant 1
+eq
+not
+if-goto MainScene_14
+goto MainScene_13
+label MainScene_14
+label MainScene_13
+goto MainScene_9
+label MainScene_10
+label MainScene_9
+push constant 0
+return
+function MainScene.spawnBlock 0
+push argument 0
+pop pointer 0
+push constant 0
+pop this 12
+push this 13
+pop this 11
+push this 7
+push this 11
+push constant 0
+call BlockFactory.getBlockFor 3
+pop this 8
+push constant 0
+push constant 0
+push this 8
+push constant 10
+call Block.new 4
+pop this 9
+push this 9
+push constant 3
+push constant 10
+push constant 20
+call Block.mapShapeTo 4
+pop this 10
+push this 9
+push this 10
+call Block.setMappedShape 2
+pop temp 0
+push this 9
+push constant 3
+neg
+push constant 10
+push constant 3
+call Block.updateOffset 4
+pop temp 0
+push this 4
+push argument 1
+call BagRandom.getNext 2
+pop this 13
+push this 6
+push this 13
+call NextShapeLabel.setNextShapeIndex 2
+pop temp 0
+push constant 0
+return
+function MainScene.despawnBlock 0
+push argument 0
+pop pointer 0
+push constant 0
+pop this 8
+push constant 0
+pop this 9
+push constant 0
+return
+function MainScene.handleKeyInput 0
+push argument 0
+pop pointer 0
+push argument 1
+push constant 130
+eq
+not
+if-goto MainScene_16
+push pointer 0
+push constant 1
+neg
+call MainScene.addToPlayerActionQ 2
+pop temp 0
+goto MainScene_15
+label MainScene_16
+label MainScene_15
+push argument 1
+push constant 132
+eq
+not
+if-goto MainScene_18
+push pointer 0
+push constant 1
+call MainScene.addToPlayerActionQ 2
+pop temp 0
+goto MainScene_17
+label MainScene_18
+label MainScene_17
+push argument 1
+push constant 131
+eq
+not
+if-goto MainScene_20
+push pointer 0
+push constant 2
+call MainScene.addToPlayerActionQ 2
+pop temp 0
+goto MainScene_19
+label MainScene_20
+label MainScene_19
+push argument 1
+push constant 32
+eq
+not
+if-goto MainScene_22
+push pointer 0
+push constant 3
+call MainScene.addToPlayerActionQ 2
+pop temp 0
+goto MainScene_21
+label MainScene_22
+label MainScene_21
+push constant 0
+return
+function MainScene.tick 4
+push argument 0
+pop pointer 0
+push this 16
+push constant 1
+neg
+eq
+not
+if-goto MainScene_24
+push constant 0
+return
+goto MainScene_23
+label MainScene_24
+label MainScene_23
+push this 9
+push constant 0
+push constant 10
+call Block.move 3
+pop local 0
+push this 3
+push local 0
+push constant 4
+call Grid.canPlacePiece 3
+pop local 1
+push this 3
+push local 0
+push constant 4
+call Grid.collidesWithRockBottom 3
+pop local 2
+push local 1
+push constant 0
+eq
+push local 2
+push constant 1
+neg
+eq
+and
+not
+if-goto MainScene_26
+push this 9
+push constant 10
+push constant 20
+push constant 15
+push constant 15
+call Block.clearDraw 5
+pop temp 0
+push this 9
+push local 0
+call Block.setMappedShape 2
+pop temp 0
+push this 9
+push constant 0
+push constant 10
+push constant 0
+call Block.updateOffset 4
+pop temp 0
+goto MainScene_25
+label MainScene_26
+label MainScene_25
+push local 1
+push constant 1
+neg
+eq
+push local 2
+push constant 0
+eq
+or
+not
+if-goto MainScene_28
+push this 9
+push constant 10
+push constant 20
+push constant 15
+push constant 15
+call Block.clearDraw 5
+pop temp 0
+push pointer 0
+push this 9
+call Block.getMappedShape 1
+call MainScene.checkForGameOver 2
+pop temp 0
+push this 16
+push constant 1
+neg
+eq
+not
+if-goto MainScene_30
+push constant 0
+return
+goto MainScene_29
+label MainScene_30
+label MainScene_29
+push this 3
+push this 9
+call Block.getMappedShape 1
+push constant 4
+call Grid.lockPiece 3
+pop temp 0
+push pointer 0
+call MainScene.despawnBlock 1
+pop temp 0
+push pointer 0
+push argument 1
+call MainScene.spawnBlock 2
+pop temp 0
+push constant 2
+call Array.new 1
+pop local 3
+push local 3
+push constant 1
+add
+push this 3
+call Grid.clearFullLines 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 5
+push local 3
+push constant 1
+add
+pop pointer 1
+push that 0
+call Scores.addScore 2
+pop temp 0
+push local 3
+push constant 0
+add
+push this 5
+call Scores.getScore 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push this 1
+push this 5
+call Scores.getScore 1
+push this 5
+call Scores.getLinesCleared 1
+call RetryScene.setStats 3
+pop temp 0
+push this 5
+call Scores.printScore 1
+pop temp 0
+push this 17
+push this 5
+call Scores.getLevel 1
+eq
+not
+not
+if-goto MainScene_32
+push this 0
+call Game.decTickInterval 1
+pop temp 0
+push this 5
+call Scores.getLevel 1
+pop this 17
+goto MainScene_31
+label MainScene_32
+label MainScene_31
+goto MainScene_27
+label MainScene_28
+label MainScene_27
+push constant 0
+return
+function MainScene.update 7
+push argument 0
+pop pointer 0
+push this 16
+push constant 1
+neg
+eq
+not
+if-goto MainScene_34
+push constant 0
+return
+goto MainScene_33
+label MainScene_34
+label MainScene_33
+call Keyboard.keyPressed 0
+pop local 5
+push local 5
+push constant 0
+eq
+not
+not
+if-goto MainScene_36
+push pointer 0
+push local 5
+call MainScene.handleKeyInput 2
+pop temp 0
+label MainScene_37
+call Keyboard.keyPressed 0
+push constant 0
+eq
+not
+not
+if-goto MainScene_38
+goto MainScene_37
+label MainScene_38
+goto MainScene_35
+label MainScene_36
+label MainScene_35
+push this 9
+push constant 0
+eq
+not
+not
+if-goto MainScene_40
+push constant 0
+pop local 0
+label MainScene_41
+push local 0
+push this 15
+lt
+not
+if-goto MainScene_42
+push this 14
+push local 0
+add
+pop pointer 1
+push that 0
+pop local 3
+push local 3
+push constant 1
+eq
+push local 3
+push constant 1
+neg
+eq
+or
+push local 3
+push constant 0
+eq
+or
+not
+if-goto MainScene_44
+push this 9
+push local 3
+push constant 10
+call Block.move 3
+pop local 6
+push this 3
+push local 6
+push constant 4
+call Grid.canPlacePiece 3
+pop local 1
+push local 1
+push constant 0
+eq
+not
+if-goto MainScene_46
+push this 9
+push constant 10
+push constant 20
+push constant 15
+push constant 15
+call Block.clearDraw 5
+pop temp 0
+push this 9
+push local 6
+call Block.setMappedShape 2
+pop temp 0
+push this 9
+push local 3
+push constant 10
+push constant 0
+call Block.updateOffset 4
+pop temp 0
+goto MainScene_45
+label MainScene_46
+label MainScene_45
+goto MainScene_43
+label MainScene_44
+label MainScene_43
+push local 3
+push constant 2
+eq
+not
+if-goto MainScene_48
+push this 12
+push constant 1
+add
+pop this 12
+push this 12
+push constant 3
+gt
+not
+if-goto MainScene_50
+push constant 0
+pop this 12
+goto MainScene_49
+label MainScene_50
+label MainScene_49
+push this 9
+push this 7
+push this 11
+push this 12
+call BlockFactory.getBlockFor 3
+call Block.setShape 2
+pop temp 0
+push this 9
+push this 9
+call Block.getMappedShapeOffset 1
+push constant 10
+push constant 20
+call Block.mapShapeTo 4
+pop local 6
+push this 3
+push local 6
+push constant 4
+call Grid.canPlacePiece 3
+pop local 1
+push this 9
+push constant 10
+call Block.calculateOffsetBox 2
+pop temp 0
+push this 9
+push local 6
+push constant 4
+call Block.isLegalMoveInOffsets 3
+pop local 2
+push local 1
+push constant 0
+eq
+push local 2
+push constant 0
+eq
+and
+not
+if-goto MainScene_52
+push this 9
+push constant 10
+push constant 20
+push constant 15
+push constant 15
+call Block.clearDraw 5
+pop temp 0
+push this 9
+push local 6
+call Block.setMappedShape 2
+pop temp 0
+goto MainScene_51
+label MainScene_52
+label MainScene_51
+goto MainScene_47
+label MainScene_48
+label MainScene_47
+push local 3
+push constant 3
+eq
+not
+if-goto MainScene_54
+goto MainScene_53
+label MainScene_54
+label MainScene_53
+push local 0
+push constant 1
+add
+pop local 0
+goto MainScene_41
+label MainScene_42
+push constant 0
+pop this 15
+goto MainScene_39
+label MainScene_40
+label MainScene_39
+push constant 0
+return
+function MainScene.draw 0
+push argument 0
+pop pointer 0
+push this 16
+push constant 0
+eq
+not
+if-goto MainScene_56
+push this 3
+call Grid.draw 1
+pop temp 0
+push this 6
+call NextShapeLabel.draw 1
+pop temp 0
+push this 9
+push constant 0
+eq
+not
+not
+if-goto MainScene_58
+push this 9
+push constant 10
+push constant 20
+push constant 15
+push constant 15
+call Block.draw 5
+pop temp 0
+goto MainScene_57
+label MainScene_58
+label MainScene_57
+goto MainScene_55
+label MainScene_56
+label MainScene_55
+push constant 0
+return

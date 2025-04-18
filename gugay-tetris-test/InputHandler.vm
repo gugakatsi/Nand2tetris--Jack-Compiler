@@ -1,0 +1,56 @@
+function InputHandler.new 0
+push constant 1
+call Memory.alloc 1
+pop pointer 0
+push pointer 0
+return
+function InputHandler.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return
+function InputHandler.injectEventEmitter 0
+push argument 0
+pop pointer 0
+push argument 1
+pop this 0
+push constant 0
+return
+function InputHandler.init 0
+push argument 0
+pop pointer 0
+push constant 0
+return
+function InputHandler.handleEvent 0
+push argument 0
+pop pointer 0
+push constant 0
+return
+function InputHandler.update 1
+push argument 0
+pop pointer 0
+call Keyboard.keyPressed 0
+pop local 0
+push local 0
+push constant 0
+eq
+not
+not
+if-goto InputHandler_2
+label InputHandler_3
+call Keyboard.keyPressed 0
+push constant 0
+eq
+not
+not
+if-goto InputHandler_4
+goto InputHandler_3
+label InputHandler_4
+goto InputHandler_1
+label InputHandler_2
+label InputHandler_1
+push constant 0
+return

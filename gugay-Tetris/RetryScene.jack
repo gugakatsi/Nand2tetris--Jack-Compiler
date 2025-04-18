@@ -1,0 +1,91 @@
+class RetryScene {
+    field Game gameRef;
+    field EventEmitter eventEmitter;
+
+    field int achievedScore;
+    field int achievedLines;
+
+    field int hasDrawnResults;
+
+    constructor RetryScene new(Game game) {
+        let gameRef = game;
+        let hasDrawnResults = 0;
+        return this;
+    }
+
+    method void resetScene() {
+        let achievedScore = 0;
+        let achievedLines = 0;
+        do init();
+        return;
+    }
+
+    method void setStats(int score, int lines) {
+        let achievedScore = score;
+        let achievedLines = lines;
+        return;
+    }
+
+    method void injectEventEmitter(EventEmitter evEmitter) {
+        let eventEmitter = evEmitter;
+        return;
+    }
+
+    method void handleEvent(int eventType, Array data, int dataSize) {
+        if (eventType = 2) { // Score event
+            let achievedScore = data[0];
+            let achievedLines = data[1];
+        }
+        return;
+    }
+
+    method void init() {
+        let hasDrawnResults = 0;
+        return;
+    }
+    
+    method void update(int tick) {
+        var int key, eventData;
+        let key = Keyboard.keyPressed();
+        if (~(key = 0)) {
+            if (key = 114) { // R - to restart game
+                let eventData = Array.new(1);
+                let eventData[0] = 1;
+                // do eventEmitter.emit(5, eventData, 1);
+                // do Output.printString("TRANSITION TO MAIN PLEASE");
+                do gameRef.transitionSceneTo(1, 0);
+                return;
+            }
+            // Prevent holding input
+            while (~(Keyboard.keyPressed() = 0)) { }
+        }
+
+        return;
+    }
+
+    method void printText() {
+        do Output.moveCursor(3, 9);
+        do Output.printString("Press R to restart");
+        do Output.println();
+
+        do Output.moveCursor(4, 9);
+        do Output.printString("Score: ");
+        do Output.printInt(achievedScore);
+        do Output.println();
+
+        do Output.moveCursor(5, 9);
+        do Output.printString("Lines: ");
+        do Output.printInt(achievedLines);
+        do Output.println();
+        return;
+    }
+    
+    method void draw() {
+        if (hasDrawnResults = 0) {
+            do printText();
+            let hasDrawnResults = 1;
+        }
+        return;
+    }
+
+}

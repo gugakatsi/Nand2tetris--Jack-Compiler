@@ -1,0 +1,14 @@
+class AnimationLayer {
+    field int currentLevel;
+    field int currentGameSpeed;
+
+    constructor AnimationLayer new() {
+
+        return this;
+    }
+
+    method void init() {
+        return;
+    }
+
+}

@@ -1,0 +1,601 @@
+function Block.new 0
+push constant 11
+call Memory.alloc 1
+pop pointer 0
+push argument 0
+pop this 0
+push argument 1
+pop this 1
+push constant 16
+pop this 4
+push constant 4
+pop this 3
+push argument 2
+pop this 5
+push argument 3
+pop this 2
+push constant 16
+call Array.new 1
+pop this 8
+push constant 16
+call Array.new 1
+pop this 9
+push pointer 0
+return
+function Block.setMappedShape 0
+push argument 0
+pop pointer 0
+push argument 1
+pop this 6
+push constant 0
+return
+function Block.setShape 0
+push argument 0
+pop pointer 0
+push argument 1
+pop this 5
+push constant 0
+return
+function Block.getShape 0
+push argument 0
+pop pointer 0
+push this 5
+return
+function Block.getMappedShape 0
+push argument 0
+pop pointer 0
+push this 6
+return
+function Block.getMappedShapeOffset 0
+push argument 0
+pop pointer 0
+push this 6
+push constant 0
+add
+pop pointer 1
+push that 0
+return
+function Block.mapShapeTo 5
+push argument 0
+pop pointer 0
+push constant 0
+pop local 4
+push constant 0
+pop local 1
+push constant 0
+pop local 2
+push constant 0
+pop local 3
+push this 3
+call Array.new 1
+pop local 0
+push argument 1
+pop this 7
+label Block_1
+push local 1
+push this 4
+lt
+push local 4
+push this 3
+lt
+and
+not
+if-goto Block_2
+push this 5
+push local 1
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto Block_4
+push local 0
+push local 4
+add
+push argument 1
+push local 2
+push argument 2
+call Math.multiply 2
+add
+push local 3
+add
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push local 4
+push constant 1
+add
+pop local 4
+goto Block_3
+label Block_4
+label Block_3
+push local 3
+push constant 1
+add
+pop local 3
+push local 3
+push constant 4
+eq
+not
+if-goto Block_6
+push constant 0
+pop local 3
+push local 2
+push constant 1
+add
+pop local 2
+goto Block_5
+label Block_6
+label Block_5
+push local 1
+push constant 1
+add
+pop local 1
+goto Block_1
+label Block_2
+push local 0
+return
+function Block.getColByIndex 0
+push argument 0
+pop pointer 0
+push argument 1
+push argument 2
+push argument 3
+call Math.multiply 2
+sub
+return
+function Block.getRowByIndex 0
+push argument 0
+pop pointer 0
+push argument 1
+push argument 2
+call Math.divide 2
+return
+function Block.move 7
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+push this 3
+call Array.new 1
+pop local 6
+label Block_7
+push local 0
+push this 3
+lt
+not
+if-goto Block_8
+push this 6
+push local 0
+add
+pop pointer 1
+push that 0
+pop local 1
+push argument 1
+push constant 0
+eq
+not
+if-goto Block_10
+push this 6
+push local 0
+add
+pop pointer 1
+push that 0
+push argument 2
+add
+pop local 1
+goto Block_9
+label Block_10
+label Block_9
+push argument 1
+push constant 1
+eq
+not
+if-goto Block_12
+push this 6
+push local 0
+add
+pop pointer 1
+push that 0
+push constant 1
+add
+pop local 1
+goto Block_11
+label Block_12
+label Block_11
+push argument 1
+push constant 1
+neg
+eq
+not
+if-goto Block_14
+push this 6
+push local 0
+add
+pop pointer 1
+push that 0
+push constant 1
+sub
+pop local 1
+goto Block_13
+label Block_14
+label Block_13
+push argument 1
+push constant 1
+eq
+push argument 1
+push constant 1
+neg
+eq
+or
+not
+if-goto Block_16
+push pointer 0
+push this 6
+push local 0
+add
+pop pointer 1
+push that 0
+push argument 2
+call Block.getRowByIndex 3
+pop local 4
+push pointer 0
+push local 1
+push argument 2
+call Block.getRowByIndex 3
+pop local 5
+push local 4
+push local 5
+eq
+not
+not
+if-goto Block_18
+push this 6
+return
+goto Block_17
+label Block_18
+label Block_17
+goto Block_15
+label Block_16
+label Block_15
+push local 6
+push local 0
+add
+push local 1
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push local 0
+push constant 1
+add
+pop local 0
+goto Block_7
+label Block_8
+push local 6
+return
+function Block.getOffsetBox 0
+push argument 0
+pop pointer 0
+push this 9
+return
+function Block.calculateOffsetBox 6
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+push constant 0
+pop local 1
+push constant 0
+pop local 2
+push constant 0
+pop local 3
+push pointer 0
+push this 7
+push argument 1
+call Block.getRowByIndex 3
+pop local 5
+label Block_19
+push local 0
+push this 4
+lt
+not
+if-goto Block_20
+push this 7
+push local 2
+push argument 1
+call Math.multiply 2
+add
+push local 3
+add
+pop local 4
+push this 8
+push local 0
+add
+push local 4
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push pointer 0
+push local 4
+push argument 1
+call Block.getRowByIndex 3
+push local 5
+eq
+not
+not
+if-goto Block_22
+push this 9
+push local 1
+add
+push local 4
+pop temp 1
+pop pointer 1
+push temp 1
+pop that 0
+push local 1
+push constant 1
+add
+pop local 1
+push local 1
+pop this 10
+goto Block_21
+label Block_22
+label Block_21
+push local 3
+push constant 1
+add
+pop local 3
+push local 3
+push constant 4
+eq
+not
+if-goto Block_24
+push constant 0
+pop local 3
+push local 2
+push constant 1
+add
+pop local 2
+push local 5
+push constant 1
+add
+pop local 5
+goto Block_23
+label Block_24
+label Block_23
+push local 0
+push constant 1
+add
+pop local 0
+goto Block_19
+label Block_20
+push constant 0
+return
+function Block.isLegalMoveInOffsets 3
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+push constant 0
+pop local 2
+label Block_25
+push local 0
+push argument 2
+lt
+push local 2
+push constant 0
+eq
+and
+not
+if-goto Block_26
+push constant 0
+pop local 1
+label Block_27
+push local 1
+push this 10
+lt
+push local 2
+push constant 0
+eq
+and
+not
+if-goto Block_28
+push argument 1
+push local 0
+add
+pop pointer 1
+push that 0
+push this 9
+push local 1
+add
+pop pointer 1
+push that 0
+eq
+not
+if-goto Block_30
+push constant 1
+neg
+pop local 2
+goto Block_29
+label Block_30
+label Block_29
+push local 1
+push constant 1
+add
+pop local 1
+goto Block_27
+label Block_28
+push local 0
+push constant 1
+add
+pop local 0
+goto Block_25
+label Block_26
+push local 2
+return
+function Block.updateOffset 0
+push argument 0
+pop pointer 0
+push constant 0
+return
+function Block.shiftTo 0
+push argument 0
+pop pointer 0
+push constant 1
+call Array.new 1
+return
+function Block.drop 0
+push argument 0
+pop pointer 0
+push constant 1
+call Array.new 1
+return
+function Block.accelerate 0
+push argument 0
+pop pointer 0
+push constant 1
+call Array.new 1
+return
+function Block.init 0
+push argument 0
+pop pointer 0
+push constant 0
+return
+function Block.update 0
+push argument 0
+pop pointer 0
+push constant 0
+return
+function Block.clearDraw 8
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label Block_31
+push local 0
+push this 3
+lt
+not
+if-goto Block_32
+push this 6
+push local 0
+add
+pop pointer 1
+push that 0
+pop local 1
+push local 1
+push argument 1
+call Math.divide 2
+pop local 2
+push local 1
+push local 2
+push argument 1
+call Math.multiply 2
+sub
+pop local 3
+push local 3
+push constant 10
+call Math.multiply 2
+push argument 3
+add
+pop local 4
+push local 2
+push constant 10
+call Math.multiply 2
+push argument 4
+add
+pop local 5
+push local 4
+push constant 10
+add
+pop local 6
+push local 5
+push constant 10
+add
+pop local 7
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push local 4
+push local 5
+push local 6
+push local 7
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto Block_31
+label Block_32
+push constant 0
+return
+function Block.draw 8
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label Block_33
+push local 0
+push this 3
+lt
+not
+if-goto Block_34
+push this 6
+push local 0
+add
+pop pointer 1
+push that 0
+pop local 1
+push local 1
+push argument 1
+call Math.divide 2
+pop local 2
+push local 1
+push local 2
+push argument 1
+call Math.multiply 2
+sub
+pop local 3
+push local 3
+push constant 10
+call Math.multiply 2
+push argument 3
+add
+pop local 4
+push local 2
+push constant 10
+call Math.multiply 2
+push argument 4
+add
+pop local 5
+push local 4
+push constant 10
+add
+pop local 6
+push local 5
+push constant 10
+add
+pop local 7
+push constant 1
+neg
+call Screen.setColor 1
+pop temp 0
+push local 4
+push local 5
+push local 6
+push local 7
+call Screen.drawRectangle 4
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto Block_33
+label Block_34
+push constant 0
+return

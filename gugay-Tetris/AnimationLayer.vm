@@ -1,0 +1,11 @@
+function AnimationLayer.new 0
+    push constant 2
+    call Memory.alloc 1
+    pop pointer 0
+    push pointer 0
+    return
+function AnimationLayer.init 0
+    push argument 0
+    pop pointer 0
+    push constant 0
+    return

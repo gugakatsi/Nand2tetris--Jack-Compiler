@@ -1,0 +1,461 @@
+class BlockFactory {
+    field Array iTet0;
+    field Array iTet90;
+    field Array iTet180;
+    field Array iTet270;
+    field Array iTet0Checker;
+    field Array iTet90Checker;
+    field Array iTet180Checker;
+    field Array iTet270Checker;
+    field int TET_TYPE_I;
+
+    field Array oTet0;
+    field int TET_TYPE_O;
+
+    field Array tTet0;
+    field Array tTet90;
+    field Array tTet180;
+    field Array tTet270;
+    field int TET_TYPE_T;
+
+    field Array sTet0;
+    field Array sTet90;
+    field Array sTet180;
+    field Array sTet270;
+    field int TET_TYPE_S;
+
+    field Array zTet0;
+    field Array zTet90;
+    field Array zTet180;
+    field Array zTet270;
+    field int TET_TYPE_Z;
+
+    field Array jTet0;
+    field Array jTet90;
+    field Array jTet180;
+    field Array jTet270;
+    field int TET_TYPE_J;
+
+    field Array lTet0;
+    field Array lTet90;
+    field Array lTet180;
+    field Array lTet270;
+    field int TET_TYPE_L;
+
+    field int shapeSize;
+
+    constructor BlockFactory new() {
+        let shapeSize = 16;
+
+        do initTypes();
+        do initMatrixes();
+        do initRotationCheckers();
+
+        return this;
+    }
+
+    method void initTypes() {
+        let TET_TYPE_I = 0;
+        let TET_TYPE_O = 1;
+        let TET_TYPE_T = 2;
+        let TET_TYPE_S = 3;
+        let TET_TYPE_Z = 4;
+        let TET_TYPE_J = 5;
+        let TET_TYPE_L = 6;
+        return;
+    }
+
+    method void initMatrixes() {
+        // I horizontal ----
+        let iTet0 = Array.new(shapeSize);
+        do fillArrValuesWith(iTet0, 0);
+        let iTet0[4] = 1;
+        let iTet0[5] = 1;
+        let iTet0[6] = 1;
+        let iTet0[7] = 1;
+
+        let iTet90 = Array.new(shapeSize);
+        do fillArrValuesWith(iTet90, 0);
+        let iTet90[2] = 1;
+        let iTet90[6] = 1;
+        let iTet90[10] = 1;
+        let iTet90[14] = 1;
+
+        let iTet180 = Array.new(shapeSize);
+        do fillArrValuesWith(iTet180, 0);
+        let iTet180[8] = 1;
+        let iTet180[9] = 1;
+        let iTet180[10] = 1;
+        let iTet180[11] = 1;
+
+        let iTet270 = Array.new(shapeSize);
+        do fillArrValuesWith(iTet270, 0);
+        let iTet270[2] = 1;
+        let iTet270[6] = 1;
+        let iTet270[10] = 1;
+        let iTet270[14] = 1;
+
+        // O Square 
+        let oTet0 = Array.new(shapeSize);
+        do fillArrValuesWith(oTet0, 0);
+        let oTet0[0] = 1;
+        let oTet0[1] = 1;
+        let oTet0[4] = 1;
+        let oTet0[5] = 1;
+
+        // T
+        let tTet0 = Array.new(shapeSize);
+        do fillArrValuesWith(tTet0, 0);
+        let tTet0[1] = 1;
+        let tTet0[4] = 1;
+        let tTet0[5] = 1;
+        let tTet0[6] = 1;
+
+        let tTet90 = Array.new(shapeSize);
+        do fillArrValuesWith(tTet90, 0);
+        let tTet90[1] = 1;
+        let tTet90[5] = 1;
+        let tTet90[6] = 1;
+        let tTet90[9] = 1;
+
+        let tTet180 = Array.new(shapeSize);
+        do fillArrValuesWith(tTet180, 0);
+        let tTet180[4] = 1;
+        let tTet180[5] = 1;
+        let tTet180[6] = 1;
+        let tTet180[9] = 1;
+
+        let tTet270 = Array.new(shapeSize);
+        do fillArrValuesWith(tTet270, 0);
+        let tTet270[1] = 1;
+        let tTet270[4] = 1;
+        let tTet270[5] = 1;
+        let tTet270[9] = 1;
+
+        // S
+        let sTet0 = Array.new(shapeSize);
+        do fillArrValuesWith(sTet0, 0);
+        let sTet0[1] = 1;
+        let sTet0[2] = 1;
+        let sTet0[4] = 1;
+        let sTet0[5] = 1;
+
+        let sTet90 = Array.new(shapeSize);
+        do fillArrValuesWith(sTet90, 0);
+        let sTet90[1] = 1;
+        let sTet90[5] = 1;
+        let sTet90[6] = 1;
+        let sTet90[10] = 1;
+
+        let sTet180 = Array.new(shapeSize);
+        do fillArrValuesWith(sTet180, 0);
+        let sTet180[5] = 1;
+        let sTet180[6] = 1;
+        let sTet180[8] = 1;
+        let sTet180[9] = 1;
+
+        let sTet270 = Array.new(shapeSize);
+        do fillArrValuesWith(sTet270, 0);
+        let sTet270[0] = 1;
+        let sTet270[4] = 1;
+        let sTet270[5] = 1;
+        let sTet270[9] = 1;
+
+        // Z
+        let zTet0 = Array.new(shapeSize);
+        do fillArrValuesWith(zTet0, 0);
+        let zTet0[0] = 1;
+        let zTet0[1] = 1;
+        let zTet0[5] = 1;
+        let zTet0[6] = 1;
+
+        let zTet90 = Array.new(shapeSize);
+        do fillArrValuesWith(zTet90, 0);
+        let zTet90[2] = 1;
+        let zTet90[5] = 1;
+        let zTet90[6] = 1;
+        let zTet90[9] = 1;
+
+        let zTet180 = Array.new(shapeSize);
+        do fillArrValuesWith(zTet180, 0);
+        let zTet180[4] = 1;
+        let zTet180[5] = 1;
+        let zTet180[9] = 1;
+        let zTet180[10] = 1;
+
+        let zTet270 = Array.new(shapeSize);
+        do fillArrValuesWith(zTet270, 0);
+        let zTet270[1] = 1;
+        let zTet270[4] = 1;
+        let zTet270[5] = 1;
+        let zTet270[8] = 1;
+
+        // J
+        let jTet0 = Array.new(shapeSize);
+        do fillArrValuesWith(jTet0, 0);
+        let jTet0[0] = 1;
+        let jTet0[4] = 1;
+        let jTet0[5] = 1;
+        let jTet0[6] = 1;
+
+        let jTet90 = Array.new(shapeSize);
+        do fillArrValuesWith(jTet90, 0);
+        let jTet90[1] = 1;
+        let jTet90[2] = 1;
+        let jTet90[5] = 1;
+        let jTet90[9] = 1;
+
+        let jTet180 = Array.new(shapeSize);
+        do fillArrValuesWith(jTet180, 0);
+        let jTet180[4] = 1;
+        let jTet180[5] = 1;
+        let jTet180[6] = 1;
+        let jTet180[10] = 1;
+
+        let jTet270 = Array.new(shapeSize);
+        do fillArrValuesWith(jTet270, 0);
+        let jTet270[1] = 1;
+        let jTet270[5] = 1;
+        let jTet270[8] = 1;
+        let jTet270[9] = 1;
+
+        // L
+        let lTet0 = Array.new(shapeSize);
+        do fillArrValuesWith(lTet0, 0);
+        let lTet0[2] = 1;
+        let lTet0[4] = 1;
+        let lTet0[5] = 1;
+        let lTet0[6] = 1;
+
+        let lTet90 = Array.new(shapeSize);
+        do fillArrValuesWith(lTet90, 0);
+        let lTet90[1] = 1;
+        let lTet90[5] = 1;
+        let lTet90[9] = 1;
+        let lTet90[10] = 1;
+
+        let lTet180 = Array.new(shapeSize);
+        do fillArrValuesWith(lTet180, 0);
+        let lTet180[4] = 1;
+        let lTet180[5] = 1;
+        let lTet180[6] = 1;
+        let lTet180[8] = 1;
+
+        let lTet270 = Array.new(shapeSize);
+        do fillArrValuesWith(lTet270, 0);
+        let lTet270[0] = 1;
+        let lTet270[1] = 1;
+        let lTet270[5] = 1;
+        let lTet270[9] = 1;
+
+        return;
+    }
+
+    method void initRotationCheckers() {
+        // 0
+        let iTet0Checker = Array.new(3);
+        let iTet0Checker[0] = -1;
+        let iTet0Checker[1] = -1;
+        let iTet0Checker[2] = -1;
+        let iTet90Checker = Array.new(3);
+        let iTet90Checker[0] = -10;
+        let iTet90Checker[1] = -10;
+        let iTet90Checker[2] = -10;
+        let iTet180Checker = Array.new(3);
+        let iTet180Checker[0] = -1;
+        let iTet180Checker[1] = -1;
+        let iTet180Checker[2] = -1;
+        let iTet270Checker = Array.new(3);
+        let iTet270Checker[0] = -10;
+        let iTet270Checker[1] = -10;
+        let iTet270Checker[2] = -10;
+
+        // 1 
+
+        return;
+    }
+
+    method int isValidRotation(Array mappedShape, int size, int blockIndex, int rotationIndex) {
+        var int i, isValid;
+        var Array rotationChecker;
+        var int row1, row2;
+
+        let i = 0;
+        let isValid = 0;
+
+        // Select the correct delta checker array
+        if (rotationIndex = 0) {
+            let rotationChecker = iTet0Checker;
+        }
+
+        if (rotationIndex = 1) {
+            let rotationChecker = iTet90Checker;
+        }
+
+        if (rotationIndex = 2) {
+            let rotationChecker = iTet180Checker;
+        }
+
+        if (rotationIndex = 3) {
+            let rotationChecker = iTet270Checker;
+        }
+
+        while ((i < (size - 1)) & (isValid = 0)) {
+            // Check delta
+            if (~((mappedShape[i + 1] - mappedShape[i]) = rotationChecker[i])) {
+                let isValid = -1;
+            }
+
+            // Catch horizontal wrap: row should not change between i and i+1
+            if ((rotationIndex = 0) | (rotationIndex = 2)) {
+                let row1 = (mappedShape[i] / 10);
+                let row2 = (mappedShape[i + 1] / 10);
+
+                if (~(row1 = row2)) {
+                    let isValid = -1;
+                }
+            }
+
+            let i = i + 1;
+        }
+
+        return isValid;
+    }
+
+    method void fillArrValuesWith(Array arr, int value) {
+        var int i;
+        let i = 0;
+
+        while (i < shapeSize) {
+            let arr[i] = 0;
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+    method void init() {
+        return;
+    }
+    
+    method Array getBlockFor(int shapeIndex, int rotationIndex) {
+        // I Tet ----
+        if (shapeIndex = TET_TYPE_I) {
+            if (rotationIndex = 0) {
+                return iTet0;
+            }
+            if (rotationIndex = 1) {
+                return iTet90;
+            }
+            if (rotationIndex = 2) {
+                return iTet180;
+            }
+            if (rotationIndex = 3) {
+                return iTet270;
+            }
+        }
+
+        // O Tet ---- square
+        if (shapeIndex = TET_TYPE_O) {
+            if (rotationIndex = 0) {
+                return oTet0;
+            }
+            if (rotationIndex = 1) {
+                return oTet0;
+            }
+            if (rotationIndex = 2) {
+                return oTet0;
+            }
+            if (rotationIndex = 3) {
+                return oTet0;
+            }
+        }
+
+        // T Tet ----
+        if (shapeIndex = TET_TYPE_T) {
+            if (rotationIndex = 0) {
+                return tTet0;
+            }
+            if (rotationIndex = 1) {
+                return tTet90;
+            }
+            if (rotationIndex = 2) {
+                return tTet180;
+            }
+            if (rotationIndex = 3) {
+                return tTet270;
+            }
+        }
+
+
+        // S Tet ----
+        if (shapeIndex = TET_TYPE_S) {
+            if (rotationIndex = 0) {
+                return sTet0;
+            }
+            if (rotationIndex = 1) {
+                return sTet90;
+            }
+            if (rotationIndex = 2) {
+                return sTet180;
+            }
+            if (rotationIndex = 3) {
+                return sTet270;
+            }
+        }
+
+
+        // Z Tet ----
+        if (shapeIndex = TET_TYPE_Z) {
+            if (rotationIndex = 0) {
+                return zTet0;
+            }
+            if (rotationIndex = 1) {
+                return zTet90;
+            }
+            if (rotationIndex = 2) {
+                return zTet180;
+            }
+            if (rotationIndex = 3) {
+                return zTet270;
+            }
+        }
+
+
+        // J Tet ----
+        if (shapeIndex = TET_TYPE_J) {
+            if (rotationIndex = 0) {
+                return jTet0;
+            }
+            if (rotationIndex = 1) {
+                return jTet90;
+            }
+            if (rotationIndex = 2) {
+                return jTet180;
+            }
+            if (rotationIndex = 3) {
+                return jTet270;
+            }
+        }
+
+
+        // L Tet ----
+        if (shapeIndex = TET_TYPE_L) {
+            if (rotationIndex = 0) {
+                return lTet0;
+            }
+            if (rotationIndex = 1) {
+                return lTet90;
+            }
+            if (rotationIndex = 2) {
+                return lTet180;
+            }
+            if (rotationIndex = 3) {
+                return lTet270;
+            }
+        }
+
+        return Array.new(1);
+    }
+
+}

@@ -1,0 +1,87 @@
+class Scores {
+    field int currentScore;
+    field int linesCleared;
+    field int level;
+
+    field int offsetX;
+    field int offsetY;
+
+    constructor Scores new(int x, int y) {
+        let offsetX = x;
+        let offsetY = y;
+
+        let currentScore = 0;
+        let linesCleared = 0;
+        let level = 1;
+
+        return this;
+    }
+
+    method void init() {
+        let currentScore = 0;
+        let linesCleared = 0;
+        let level = 1;
+        return;
+    }
+
+    // Call this when lines are cleared
+    method void addScore(int cleared) {
+        if (cleared = 1) {
+            let currentScore = currentScore + 100;
+        }
+        if (cleared = 2) {
+            let currentScore = currentScore + 300;
+        }
+        if (cleared = 3) {
+            let currentScore = currentScore + 500;
+        }
+        if (cleared = 4) {
+            let currentScore = currentScore + 800;
+        }
+        if (cleared > 4) {
+            let currentScore = currentScore + 2000;
+        }
+
+        let linesCleared = linesCleared + cleared;
+
+        // Optional level up
+        if ((linesCleared / level) > (level - 1)) {
+            let level = level + 1;
+        }
+
+        return;
+    }
+
+    method int getScore() {
+        return currentScore;
+    }
+
+    method int getLevel() {
+        return level;
+    }
+
+    method int getLinesCleared() {
+        return linesCleared;
+    }
+
+    // FIXME
+    method void clearScore() {
+        return;
+    }
+
+    method void printScore() {
+        do Output.moveCursor(1, 17);
+        do Output.printString("Score: ");
+        do Output.printInt(currentScore);
+        do Output.println();
+        do Output.moveCursor(2, 17);
+        do Output.printString("Lines: ");
+        do Output.printInt(linesCleared);
+        do Output.println();
+        do Output.moveCursor(3, 17);
+        do Output.printString("Level: ");
+        do Output.printInt(level);
+        do Output.println();
+        return;
+    }
+}

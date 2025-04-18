@@ -1,0 +1,161 @@
+class Game {
+
+    field EventEmitter eventEmitter;
+    field InputHandler inputHandler;
+
+    field MainScene mainScene;
+    field RetryScene retryScene;
+
+    field String SCENE_MAIN;
+    field String SCENE_RETRY;
+    field String currentScene;
+
+    field int tick;
+    field int lastTock;
+    field int tickInterval;
+
+    constructor Game new() {
+        let SCENE_MAIN = "MAIN";
+        let SCENE_RETRY = "RETRY";
+
+        let currentScene = SCENE_MAIN;
+
+        let eventEmitter = EventEmitter.new();
+        let inputHandler = InputHandler.new();
+        
+        let retryScene = RetryScene.new(this);
+        let mainScene = MainScene.new(this, retryScene);
+
+        // inject subscribers into EventEmitter
+        do eventEmitter.injectMainSceneSub(mainScene);
+        do eventEmitter.injectRetrySceneSub(retryScene);
+        do eventEmitter.injectGameSub(this);
+        do eventEmitter.injectInputHandlerSub(inputHandler);
+        
+        let tick = 0;
+        let tickInterval = 150; 
+        let lastTock = 0;
+
+        return this;
+    }
+
+    /** Disposes this Game. */
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void handleEvent(int eventType, Array data, int dataSize) {
+        if (eventType = 1) { // Transition scene event
+            if (data[0] = 0) {
+                // TODO: trans to RetryScene
+                do transitionSceneTo(SCENE_MAIN, SCENE_RETRY);
+            } else {
+                // TODO: trans to MainScene
+                do transitionSceneTo(SCENE_RETRY, SCENE_MAIN);
+            }
+        }
+
+        if (eventType = 4) { // GAME SPEED EVENT
+            if (data[0] = 0) { // Increase
+    
+            } else { // Decrease
+
+            }
+        }
+        return;
+    }
+
+    method void resetTickIntervalToDefault() {
+        let tickInterval = 150;
+        return;
+    }
+
+    method void incTickInterval() {
+        var int newInterval;
+        let newInterval = tickInterval + 20;
+        let tickInterval = newInterval;
+        return;
+    }
+
+    method void decTickInterval() {
+        var int newInterval;
+        let newInterval = tickInterval - 20;
+        let tickInterval = newInterval;
+        return;
+    }
+
+    method void transitionSceneTo(int prevScene, int newScene) {      
+        // do Output.printString("GAME OVER OVER");        
+        do Screen.clearScreen();
+
+        if (prevScene = 0) {
+            do mainScene.resetScene();
+            do retryScene.init();
+            let currentScene = SCENE_RETRY;
+        } else {
+            do retryScene.resetScene();
+            do mainScene.init();
+            let currentScene = SCENE_MAIN;
+        }
+
+        return;
+    }
+
+    method void init() {
+        do eventEmitter.init();
+        do inputHandler.init();
+
+        do mainScene.init();
+        do retryScene.init();
+
+        do inputHandler.injectEventEmitter(eventEmitter);
+        do mainScene.injectEventEmitter(eventEmitter);
+        do retryScene.injectEventEmitter(eventEmitter);
+
+        return;
+    }
+    
+    method void update() {
+        // Update game modules
+        // Poll for input first:
+        // do inputHandler.update();
+
+        // FIXME
+
+        // Update scenes
+        if (currentScene = SCENE_MAIN) {
+            // TICK
+            if ((tick - lastTock) > (tickInterval - 1)) {
+                do mainScene.tick(tick);
+                let lastTock = tick;
+            }
+
+            do mainScene.update(tick);
+        } else {
+            do retryScene.update(tick);
+        }
+
+        return;
+    }
+
+    method void draw() {
+        if (currentScene = SCENE_MAIN) {
+            do mainScene.draw();
+        } else {
+            do retryScene.draw();
+        }
+
+        return;
+    }
+
+    method void run() {
+        while (true) {
+            do update();
+            do draw();
+            let tick = tick + 1;
+        }
+        return;
+    }
+
+}

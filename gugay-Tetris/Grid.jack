@@ -1,0 +1,409 @@
+// Grid.jack
+// Implements the Tetris board as a grid of size width x height.
+// Uses the built‑in Array type (from the standard library) to store grid cells.
+// Each cell holds an int: 0 means empty; nonzero values (e.g., piece IDs) indicate filled cells.
+class Grid {
+    field int x;
+    field int y;
+    field int width;       
+    field int height;      
+
+    field int gridArraySize;
+    field Array gridArray;
+
+    field int blockSize;
+
+    constructor Grid new(int x1, int y1, int w, int h) {
+        let width = w;
+        let height = h;
+
+        let x = x1;
+        let y = y1;
+
+        let blockSize = 10;
+
+        let gridArraySize = w * h;
+        let gridArray = Array.new(gridArraySize); // FIXME: don't forget to call dispose!
+
+        do simulateFullLines();
+        // do clearFullLines();
+
+        return this;
+    }
+
+    method void dipose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void init() { // FIXME: RESET?
+        do initGridArray();
+        return;
+    }
+
+    method Array getGridArray() {
+        return gridArray;
+    }
+
+    method void initGridArray() {
+        var int i;
+        let i = 0;
+
+        while (i < gridArraySize) {
+            let gridArray[i] = 0;
+
+            // if (i > (gridArraySize - (width*4 - 25))) {
+            //     let gridArray[i] = 1;
+            // }
+
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+    method void clear() {
+        do initGridArray();
+        return;
+    }
+
+    method void simulateFullLines() {
+        // do fillRow((gridArraySize - width), 1);
+        // do fillRow((gridArraySize - (width*2)), 1);
+        // do fillRow((gridArraySize - width*3), 1);
+        return;
+    }
+
+    // FIXME: Track mixedLines correctly -> and shift down correctly
+    // BUG: gaps between blocks
+    method int clearFullLines() {
+        var int rowStart, rowEnd, arrW, lastPartialRow, isRwFull, isClear, clearedRows, totalMixedLines, lastClearedRow;
+        let arrW = (width - 1);
+        let rowStart = 0;
+        let rowEnd = arrW;
+
+        let lastPartialRow = -1;
+        let totalMixedLines = 0;
+        let clearedRows = 0;
+        let lastClearedRow = -1;
+
+        let isRwFull = -1;
+        let isClear = -1;
+    
+        while ((rowStart < (gridArraySize - arrW)) & (rowEnd < (gridArraySize))) {
+            let isRwFull = isRowFull(rowStart, rowEnd);
+
+            if (isRwFull = 0) {
+                let clearedRows = clearedRows + 1;
+                let lastClearedRow = rowStart;
+                do clearRow(rowStart);
+                do shiftDownRowsFrom(lastPartialRow, totalMixedLines, rowStart);
+                // let totalMixedLines = 0;
+                let lastPartialRow = rowStart;
+            } else {
+                let isClear = isRowClear(rowStart, rowEnd);
+                if (isClear = -1) {
+                    let lastPartialRow = rowStart;
+                    let totalMixedLines = totalMixedLines + 1;
+                } else {
+                    let totalMixedLines = 0;
+                }
+            }
+
+            let rowStart = rowStart + width;
+            let rowEnd = rowStart + arrW;
+        }
+
+        do drawGrid();
+
+        return clearedRows;
+    }
+
+    method int isRowFull(int rowStart, int rowEnd) {
+        var int rS, rE, isFull;
+        let rS = rowStart;
+        let rE = rowEnd;
+        let isFull = 0;
+
+        while ((rS < rE) & (isFull = 0)) {
+            if ((gridArray[rS] = 0) | (gridArray[rE] = 0)) {
+                let isFull = -1;
+            }
+            let rS = rS + 1;
+            let rE = rE - 1;
+        }
+
+        return isFull;
+    }
+
+    method int isRowClear(int rowStart, int rowEnd) {
+        var int rS, rE, isClear;
+        let rS = rowStart;
+        let rE = rowEnd;
+        let isClear = 0;
+
+        while ((rS < rE) & (isClear = 0)) {
+            // do Output.printString("TOP CLEAR");
+            // do Output.printInt(gridArray[rS]);
+            // do Output.println();
+            // do Output.printInt(gridArray[rE]);
+            // do Output.println();
+            // let gridArray[rowStart] = 1;
+            // let gridArray[rowEnd] = 1;
+            if ((gridArray[rS] = 1) | (gridArray[rE] = 1)) {
+                let isClear = -1;
+            }
+            let rS = rS + 1;
+            let rE = rE - 1;
+        }
+
+        return isClear;
+    }
+
+    method void clearRow(int rowStart) {
+        do fillRow(rowStart, 0);
+        do clearDrawRow(rowStart);
+        return;
+    }
+
+    method void clearDrawRow(int rowStartIndex) {
+        var int col, x1, y1, x2, y2, row;
+
+        let col = 0;
+
+        // Derive row number from index
+        let row = (rowStartIndex / width);
+
+        while (col < width) {
+            let x1 = x + (col * blockSize);
+            let y1 = y + (row * blockSize);
+            let x2 = x1 + blockSize;
+            let y2 = y1 + blockSize;
+
+            do Screen.setColor(false); // false = clear pixel
+            do Screen.drawRectangle(x1, y1, x2, y2);
+
+            let col = col + 1;
+        }
+
+        return;
+    }
+
+    method void fillRow(int rowStart, int value) {
+        var int rS, rE;
+        let rS = rowStart;
+        let rE = rowStart + (width - 1);
+
+        while (rS < rE) {
+            let gridArray[rS] = value;
+            let gridArray[rE] = value;
+
+            // do Output.printString("Cleared cell ");
+            // do Output.printInt(rS);
+            // do Output.println();
+
+            // do Output.printString("Cleared cell ");
+            // do Output.printInt(rE);
+            // do Output.println();
+
+            let rS = rS + 1;
+            let rE = rE - 1;
+        }
+
+        return;
+    }
+
+    method void copyRowToTarget(int rowStart, int targetRowStart) {
+        var int rS, rE, tS, tE;
+        let rS = rowStart;
+        let rE = rS + (width - 1);
+        let tS = targetRowStart;
+        let tE = tS + (width - 1);
+
+        while (rS < rE) {
+            let gridArray[tS] = gridArray[rS];
+            let gridArray[tE] = gridArray[rE];
+
+            let rS = rS + 1;
+            let rE = rE - 1;
+            let tS = tS + 1;
+            let tE = tE - 1;
+        }
+
+        return;
+    }
+
+    method void shiftDownRowsFrom(int rowStart, int totalMixedLines, int lastClearedRow) {
+        var int rS, rE, t_x, targetRowStart, tmL;
+        let rS = rowStart;
+        let rE = rowStart + (width - 1);
+        let tmL = totalMixedLines;
+        let targetRowStart = lastClearedRow;
+
+        do Output.printString("SHIFT_DOWN");
+        do Output.printInt(totalMixedLines);
+        do Output.println();
+
+        while(tmL > 0) {
+            do copyRowToTarget(rS, targetRowStart);
+            do clearRow(rS);
+
+            let targetRowStart = targetRowStart - width;
+            let rS = rS - width;
+            let tmL = tmL - 1;
+        }
+
+        return; 
+    }
+    
+    // Add-s shape to the grid => maybe throws event
+    // blockShape -> direct coords (1's) of the current block (usually)
+    method void lockPiece(Array blockShape, int size) {
+        var int i;
+        let i = 0;
+
+        while (i < size) {
+            let gridArray[blockShape[i]] = 1; 
+            let i = i + 1;
+        }
+        
+        return;
+    }
+
+    // blockShape -> direct coords (1's) of the current block (already mapped on grid coords)
+    // size = 4 always (block 4x4)
+    method int canPlacePiece(Array blockShape, int size) {
+        var int i, canPlace;
+        let i = 0;
+        let canPlace = 0;
+    
+        while ((i < size) & (canPlace = 0)) {
+            if (gridArray[blockShape[i]] = 1) {
+                let canPlace = -1;
+            }
+
+            let i = i + 1;
+        }
+
+        return canPlace;
+    }
+
+    method boolean isShapeTightlyGrouped(Array shape, int size) {
+        return 0;
+    }
+
+    // 0 -> Yes -1 -> No
+    // blockShape -> direct coords (1's) of the current block (already mapped on grid coords)
+    method int collidesWithRockBottom(Array blockShape, int size) {
+        var int i, collides;
+        let i = 0;
+        let collides = -1;
+
+        while (i < size) {
+            if (blockShape[i] > (gridArraySize - 1)) {
+                let collides = 0;
+            }
+            let i = i + 1;
+        }
+
+        return collides;
+    }
+
+    // Draw gridlines
+    method void drawGridLines() {
+        var int i, px, py;
+        let i = 0;
+
+        // Vertical lines (columns)
+        while (i < (width + 1)) {
+            let px = (x + (i * blockSize));
+            do Screen.setColor(true);
+            do Screen.drawLine(px, y, px, (y + (height * blockSize)));
+            let i = i + 1;
+        }
+
+        let i = 0;
+
+        // Horizontal lines (rows)
+        while (i < (height + 1)) {
+            let py = (y + (i * blockSize));
+            do Screen.setColor(true);
+            do Screen.drawLine(x, py, (x + (width * blockSize)), py);
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+    method void drawBorder() {
+        var int borderW, borderH, borderThick, gX, gY;
+        let borderThick = 5;
+
+        // Grid size in pixels
+        let borderW = width * 10;
+        let borderH = height * 10;
+
+        let gX = 0;
+        let gY = 0;
+
+        do Screen.setColor(true);
+
+        // TOP
+        do Screen.drawLine(x, y, x + borderW, y);           // Horizontal top
+
+        // BOTTOM
+        do Screen.drawLine(x, y + borderH, x + borderW, y + borderH); // Horizontal bottom
+
+        // LEFT
+        do Screen.drawLine(x, y, x, y + borderH);           // Vertical left
+
+        // RIGHT
+        do Screen.drawLine(x + borderW, y, x + borderW, y + borderH); // Vertical right
+
+        return;
+    }
+
+    method void drawGrid() {
+        var int row, col, cell, pixelX1, pixelY1, pixelX2, pixelY2, offsetX, offsetY, index;
+        let offsetX = x;
+        let offsetY = y;
+
+        let row = 0;        
+        let col = 0;
+    
+        while (row < height) {
+            let col = 0;
+            while (col < width) {
+                let index = row * width + col;
+
+                if (gridArray[index] = 1) {
+                    let pixelX1 = col * blockSize + offsetX; 
+                    let pixelY1 = row * blockSize + offsetY; 
+                    let pixelX2 = pixelX1 + blockSize;
+                    let pixelY2 = pixelY1 + blockSize;
+
+                    do Screen.setColor(true);
+                    do Screen.drawRectangle(pixelX1, pixelY1, pixelX2, pixelY2);
+                } else {
+                    
+                }
+
+                let col = col + 1;
+            }
+            let row = row + 1;
+        }
+        return;
+    }
+
+    method void update() {
+        // do clearFullLines();
+        return;
+    }
+
+    method void draw() {
+        do drawGridLines();
+        do drawGrid();
+        do drawBorder(); // FIXME
+        return;
+    }
+}

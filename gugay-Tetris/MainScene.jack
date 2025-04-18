@@ -1,0 +1,303 @@
+    class MainScene {
+        field Game gameRef;
+        field RetryScene retrySceneRef;
+        field EventEmitter eventEmitter;
+
+        field Grid grid;
+        field BagRandom bagRandom;
+        field Scores scores;
+        field NextShapeLabel nextShapeLabel;
+
+        field BlockFactory blockFactory;
+        field Array currentBlockShape;
+        field Block currentBlock;
+        field Array currentBlockCoords;
+        field int blockIndex;
+        field int blockRotationIndex;
+        field int nextShapeIndex;
+
+        field Array playerActionQueue;
+        field int playerActionQueueIndex;
+        
+        field int gameState;
+        field int gameLevel;
+
+        constructor MainScene new(Game game, RetryScene retryScene) {
+            let gameRef = game;
+            let retrySceneRef = retryScene;
+            do init();
+            
+            return this;
+        }
+
+        method void resetScene() {
+            // let gameState = 0;
+            do grid.init();
+            do despawnBlock();
+            return;
+        }
+
+        method void init() {          
+            let grid = Grid.new(15, 15, 10, 20);  
+            let blockFactory = BlockFactory.new();
+            let bagRandom = BagRandom.new(); 
+            let scores = Scores.new(135, 15);
+
+            let nextShapeIndex = bagRandom.getNext(1);
+            let nextShapeLabel = NextShapeLabel.new(0, 10, 20, blockFactory);
+            
+            do scores.printScore();
+            do nextShapeLabel.printLabel();
+
+            do initPlayerActionQueue();
+            do spawnBlock(123);
+            do nextShapeLabel.setNextShapeIndex(nextShapeIndex);
+            do nextShapeLabel.draw();
+
+            let gameState = 0;
+            let gameLevel = 1;
+
+            do initPlayerActionQueue();
+            return;
+        }
+
+        method void checkForGameOver(Array lockedPieceShape) {
+            var Array eventData;
+            var int i;
+            let i = 0;
+
+            while ((i < 4) & (gameState = 0)) {
+                if (lockedPieceShape[i] < 30) {
+                    let gameState = -1;
+                    let eventData = Array.new(1);
+                    let eventData[0] = 0;
+                    // do eventEmitter.emit(1, eventData, 1);
+                    do gameRef.transitionSceneTo(0, 1);
+                }
+                let i = i + 1;
+            }
+            return;
+        }
+    
+        method void initPlayerActionQueue() {
+            let playerActionQueue = Array.new(100);
+            let playerActionQueueIndex = 0;
+            return;
+        }
+
+        method void addToPlayerActionQ(int action) {
+            if (playerActionQueueIndex > 99) {
+                do Output.printString("OUT OF BOUNDS");
+                return;
+            }
+            let playerActionQueue[playerActionQueueIndex] = action;
+            let playerActionQueueIndex = playerActionQueueIndex + 1;
+            return;
+        }
+
+        method void printArray(Array arr, int size) {
+            var int i;
+            let i = 0;
+
+            while (i < size) {
+                do Output.printInt(arr[i]);
+                do Output.printString(" ");
+                let i = i + 1;
+            }
+
+            do Output.println(); // new line after printing all values
+            return;
+        }
+
+       method void injectEventEmitter(EventEmitter evEmitter) {
+            let eventEmitter = evEmitter;
+            return;
+        }
+
+        method void handleEvent(int eventType, Array data, int dataSize) {
+  
+            if (eventType = 5) {
+                if (data = 0) { // Block landed
+                    // do grid.clearFullLines();
+                }
+
+                if (data = 1) { // Score maybe...
+
+                }
+            }
+
+            return;
+        }
+
+        method void spawnBlock(int tick) {
+            let blockRotationIndex = 0;
+            let blockIndex = nextShapeIndex; // = nextShapeIndex
+            let currentBlockShape = blockFactory.getBlockFor(blockIndex, 0);
+            let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
+            let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
+            do currentBlock.setMappedShape(currentBlockCoords);
+            do currentBlock.updateOffset(-3, 10, 3);
+
+            let nextShapeIndex = bagRandom.getNext(tick);
+            do nextShapeLabel.setNextShapeIndex(nextShapeIndex); // TODO: as event?
+
+            return;
+        }
+
+        method void despawnBlock() {
+            let currentBlockShape = null; // FIXME: sure?
+            let currentBlock = null;
+            return;
+        }
+
+        method void handleKeyInput(int key) {
+            if (key = 130) {
+                do addToPlayerActionQ(-1); // LEFT
+            }
+
+            if (key = 132) {
+                do addToPlayerActionQ(1);  // RIGHT
+            }
+
+            if (key = 131) {
+                do addToPlayerActionQ(2);  // ROTATE
+            }
+
+            if (key = 32) {
+                do addToPlayerActionQ(3);  // DROP
+            }
+
+            // do Output.printString("Action Queued: ");
+            // do Output.printInt(key);
+            // do Output.println();
+
+            return;
+        }
+
+        method void tick(int t) {
+            var int nextMove, canPlace, touchesBottom, arr;
+
+            if (gameState = -1) {
+                return;
+            }
+
+            let nextMove = currentBlock.move(0, 10);
+            let canPlace = grid.canPlacePiece(nextMove, 4);
+            let touchesBottom = grid.collidesWithRockBottom(nextMove, 4);
+
+            if ((canPlace = 0) & (touchesBottom = -1)) {
+                do currentBlock.clearDraw(10, 20, 15, 15);
+                do currentBlock.setMappedShape(nextMove);
+                do currentBlock.updateOffset(0, 10, 0);
+            } 
+
+            if ((canPlace = -1) | (touchesBottom = 0)) {
+                do currentBlock.clearDraw(10, 20, 15, 15); 
+                do checkForGameOver(currentBlock.getMappedShape());
+
+                if (gameState = -1) {
+                    return;
+                }
+
+                do grid.lockPiece(currentBlock.getMappedShape(), 4);
+                do despawnBlock();
+                do spawnBlock(t);
+
+                // Clear lines and Add score if any
+                let arr = Array.new(2);
+                let arr[1] = grid.clearFullLines();
+                do scores.addScore(arr[1]);
+                let arr[0] = scores.getScore();
+                // do eventEmitter.emit(2, arr, 2);
+                do retrySceneRef.setStats(scores.getScore(), scores.getLinesCleared());
+                do scores.printScore();
+                // let arr = grid.getGridArray();
+                // do printArray(arr, 200);
+                if (~(gameLevel = scores.getLevel())) {
+                    do gameRef.decTickInterval();
+                    let gameLevel = scores.getLevel();
+                }
+            }
+
+            return;
+        }
+
+        // FIXME: PASS Tick to updates
+        method void update(int tick) {
+            var int pi, canPlace, canRotate, pAction, blockDidLand, key;
+            var Array nextMove;
+
+            if (gameState = -1) {
+                return;
+            }
+
+            let key = Keyboard.keyPressed();
+            if (~(key = 0)) {
+                do handleKeyInput(key);
+
+                // Prevent holding input
+                while (~(Keyboard.keyPressed() = 0)) { }
+            }
+
+            if (~(currentBlock = null)) {
+                let pi = 0;
+                while (pi < playerActionQueueIndex) {
+                    let pAction = playerActionQueue[pi];
+                    if ((pAction = 1) | (pAction = -1) | (pAction = 0)) {
+                        let nextMove = currentBlock.move(pAction, 10);
+                        let canPlace = grid.canPlacePiece(nextMove, 4);
+
+                        if (canPlace = 0) {
+                            do currentBlock.clearDraw(10, 20, 15, 15);
+                            do currentBlock.setMappedShape(nextMove);
+                            do currentBlock.updateOffset(pAction, 10, 0);
+                        } 
+                    }
+
+                    if (pAction = 2) {
+                        let blockRotationIndex = blockRotationIndex + 1;
+                        if (blockRotationIndex > 3) {
+                            let blockRotationIndex = 0;
+                        }
+                        do currentBlock.setShape(blockFactory.getBlockFor(blockIndex, blockRotationIndex));
+                        let nextMove = currentBlock.mapShapeTo(currentBlock.getMappedShapeOffset(), 10, 20);
+                        let canPlace = grid.canPlacePiece(nextMove, 4);
+                        do currentBlock.calculateOffsetBox(10);
+                        // 
+                        // do printArray(currentBlock.getOffsetBox(), 16);
+                        // 
+                        let canRotate = currentBlock.isLegalMoveInOffsets(nextMove, 4);
+
+                        if ((canPlace = 0) & (canRotate = 0)) {
+                            do currentBlock.clearDraw(10, 20, 15, 15);
+                            do currentBlock.setMappedShape(nextMove);
+                        }
+                    }
+
+                    if (pAction = 3) {
+                        // TODO: DROP 
+                    }
+
+                    let pi = pi + 1;       
+                }
+                // rest act index
+                let playerActionQueueIndex = 0;
+            }
+
+            return;
+        }
+
+        method void draw() {
+            if (gameState = 0){
+                do grid.draw();
+                do nextShapeLabel.draw();
+            
+                if (~(currentBlock = null)) {
+                    do currentBlock.draw(10, 20, 15, 15);
+                }
+            }
+
+            return;
+        }
+
+}
